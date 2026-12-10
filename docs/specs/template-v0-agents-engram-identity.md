@@ -143,28 +143,28 @@ Plantilla segura, escalable y reutilizable alineada al gobierno MENTEC, de la qu
 
 ## Criterios de aceptación
 
-- [ ] AC-01: `.engram/config.json` existe en la raíz del repositorio con exactamente `{"project_name": "template-v0"}` (verificable con `node -e` que lo parsea).
-- [ ] AC-02: `AGENTS.md` empieza con `# Instrucciones para agentes — template-v0` y contiene las secciones Proyecto, Reglas, Sesión y Particularidades.
-- [ ] AC-03: el bloque de Next.js de `AGENTS.md` está al final y es idéntico al de `main` en `08de91c` (verificable comparando esas líneas con `git show 08de91c:AGENTS.md`).
-- [ ] AC-04: `AGENTS.md` declara `template-v0` como `project_id`; el valor coincide con `.engram/config.json` (RN-02).
-- [ ] AC-05: `mem_current_project` desde la raíz del repositorio devuelve `template-v0` sin ambigüedad.
-- [ ] AC-06: existe `Inicio.md` de template-v0 en el vault con `project_id: template-v0` y `.engram/config.json` en su carpeta con el mismo valor (lo verifica una persona; evidencia: ruta y contenido).
-- [ ] AC-07: no existe otra identidad de Engram para este repositorio después del cambio (`mem_list_projects`).
-- [ ] AC-08: CI `checks` y `audit` en verde en el PR; Gitleaks sin hallazgos en el commit.
-- [ ] AC-09: `.engram/config.json`, `AGENTS.md` e `Inicio.md` no contienen secretos ni rutas absolutas de la estación (Gitleaks sin hallazgos y `grep -nE "[A-Za-z]:\\\\|/Users/|/c/Users" ` sin resultados) (RN-05).
-- [ ] AC-10: `CLAUDE.md` conserva `@AGENTS.md` (RN-06; verificación por lectura, sin editar `CLAUDE.md`).
+- [x] AC-01: `.engram/config.json` existe en la raíz del repositorio con exactamente `{"project_name": "template-v0"}` (verificable con `node -e` que lo parsea).
+- [x] AC-02: `AGENTS.md` empieza con `# Instrucciones para agentes — template-v0` y contiene las secciones Proyecto, Reglas, Sesión y Particularidades.
+- [x] AC-03: el bloque de Next.js de `AGENTS.md` está al final y es idéntico al de `main` en `08de91c` (verificable comparando esas líneas con `git show 08de91c:AGENTS.md`).
+- [x] AC-04: `AGENTS.md` declara `template-v0` como `project_id`; el valor coincide con `.engram/config.json` (RN-02).
+- [x] AC-05: `mem_current_project` desde la raíz del repositorio devuelve `template-v0` sin ambigüedad.
+- [x] AC-06: existe `Inicio.md` de template-v0 en el vault con `project_id: template-v0` y `.engram/config.json` en su carpeta con el mismo valor (lo verifica una persona; evidencia: ruta y contenido).
+- [x] AC-07: no existe otra identidad de Engram para este repositorio después del cambio (`mem_list_projects`).
+- [x] AC-08: CI `checks` y `audit` en verde en el PR; Gitleaks sin hallazgos en el commit.
+- [x] AC-09: `.engram/config.json`, `AGENTS.md` e `Inicio.md` no contienen secretos ni rutas absolutas de la estación (Gitleaks sin hallazgos y `grep -nE "[A-Za-z]:\\\\|/Users/|/c/Users" ` sin resultados) (RN-05).
+- [x] AC-10: `CLAUDE.md` conserva `@AGENTS.md` (RN-06; verificación por lectura, sin editar `CLAUDE.md`).
 
 ## Matriz de pruebas
 
 | ID | AC | Prueba | Estado |
 |---|---|---|---|
-| P1 | AC-01 | `node -e "console.log(JSON.parse(require('fs').readFileSync('.engram/config.json','utf8')).project_name)"` → `template-v0` | NO EJECUTADO |
-| P2 | AC-02, AC-04 | `grep -n "Instrucciones para agentes — template-v0\|template-v0 (igual" AGENTS.md` | NO EJECUTADO |
-| P3 | AC-03 | comparar las líneas del bloque Next.js contra `git show 08de91c:AGENTS.md` | NO EJECUTADO |
-| P4 | AC-05, AC-07 | `mem_current_project` y `mem_list_projects` | NO EJECUTADO |
-| P5 | AC-06 | lectura de la nota y del config en el vault (persona) | NO EJECUTADO |
-| P6 | AC-08 | `gh pr view <n> --json statusCheckRollup`; `gitleaks git --log-opts="main..HEAD"` | NO EJECUTADO |
-| P7 | AC-09, AC-10 | `gitleaks dir` sobre los tres archivos; `grep -nE "[A-Za-z]:\\\\|/Users/" .engram/config.json AGENTS.md` sin resultados; `grep -n "@AGENTS.md" CLAUDE.md` | NO EJECUTADO |
+| P1 | AC-01 | `node -e "console.log(JSON.parse(require('fs').readFileSync('.engram/config.json','utf8')).project_name)"` → `template-v0` | PASS 2026-12-10 (evidencia en PR #17 y PR de cierre) |
+| P2 | AC-02, AC-04 | `grep -n "Instrucciones para agentes — template-v0\|template-v0 (igual" AGENTS.md` | PASS 2026-12-10 (evidencia en PR #17 y PR de cierre) |
+| P3 | AC-03 | comparar las líneas del bloque Next.js contra `git show 08de91c:AGENTS.md` | PASS 2026-12-10 (evidencia en PR #17 y PR de cierre) |
+| P4 | AC-05, AC-07 | `mem_current_project` y `mem_list_projects` | PASS 2026-12-10 (evidencia en PR #17 y PR de cierre) |
+| P5 | AC-06 | lectura de la nota y del config en el vault (persona) | PASS 2026-12-10 (evidencia en PR #17 y PR de cierre) |
+| P6 | AC-08 | `gh pr view <n> --json statusCheckRollup`; `gitleaks git --log-opts="main..HEAD"` | PASS 2026-12-10 (evidencia en PR #17 y PR de cierre) |
+| P7 | AC-09, AC-10 | `gitleaks dir` sobre los tres archivos; `grep -nE "[A-Za-z]:\\\\|/Users/" .engram/config.json AGENTS.md` sin resultados; `grep -n "@AGENTS.md" CLAUDE.md` | PASS 2026-12-10 (evidencia en PR #17 y PR de cierre) |
 
 ## Riesgos
 
@@ -181,10 +181,10 @@ Plantilla segura, escalable y reutilizable alineada al gobierno MENTEC, de la qu
 
 ## Plan de tareas
 
-- [ ] T1. Crear `.engram/config.json`. Archivos: `.engram/config.json`. Quién: developer, tras `apruebo` y firma.
-- [ ] T2. Anteponer las reglas en `AGENTS.md`. Archivos: `AGENTS.md`. Quién: developer, tras `autorizo gobierno` y firma de gobierno.
-- [ ] T3. Crear `Inicio.md` y `.engram/config.json` en el vault. Archivos: fuera del repositorio. Quién: usuario.
-- [ ] T4. Verificar P1 a P7 y entregar evidencia. Quién: reviewer y usuario.
+- [x] T1. Crear `.engram/config.json`. Archivos: `.engram/config.json`. Quién: developer, tras `apruebo` y firma.
+- [x] T2. Anteponer las reglas en `AGENTS.md`. Archivos: `AGENTS.md`. Quién: developer, tras `autorizo gobierno` y firma de gobierno.
+- [x] T3. Crear `Inicio.md` y `.engram/config.json` en el vault. Archivos: fuera del repositorio. Quién: usuario.
+- [x] T4. Verificar P1 a P7 y entregar evidencia. Quién: reviewer y usuario.
 
 ## Comandos exactos del usuario
 
