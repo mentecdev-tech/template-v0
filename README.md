@@ -203,7 +203,7 @@ El flujo real es:
 
 El flujo recomendado es: **rama de trabajo → PR → Reviewer → CI (`checks` + `audit`) → decisión humana de merge → sincronización de `main` local**. La plantilla de PR está en [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md).
 
-> **Estado verificado (2026-12-10, `gh api`):** `main` de template-v0 **no tiene ruleset ni protección de rama**. El ruleset `main-protection` que describía versiones anteriores de este README pertenecía al repositorio de origen (Template V2 PRO). La protección está en el roadmap (E2-02). Mientras no exista otro reviewer con cuenta propia, la revisión humana de los PR de template-v0 se hace bajo la excepción [EXC-005](https://github.com/mentecdev-tech/mentec-governance/issues/13), con vencimiento el 2027-01-05. Cada repositorio derivado configura su propia protección.
+> **Estado verificado (2026-12-10, `gh api`):** `main` de template-v0 **no tiene ruleset ni protección de rama**. El ruleset `main-protection` que describía versiones anteriores de este README pertenecía al repositorio de origen (Template V2 PRO). La protección está en el roadmap (E2-02). Desde el 2026-12-10 los PR de template-v0 los revisa `oztacen`, reviewer humano independiente; la excepción [EXC-005](https://github.com/mentecdev-tech/mentec-governance/issues/13) quedó cerrada. Con el repositorio privado en plan gratuito, GitHub no permite rulesets, así que la aprobación previa al merge se cumple por procedimiento y no se fuerza técnicamente. Cada repositorio derivado configura su propia protección.
 
 Git y `gh` que modifican estado los ejecuta una persona; los agentes preparan esos comandos y solo ejecutan comandos de lectura (`standards/01` del gobierno).
 

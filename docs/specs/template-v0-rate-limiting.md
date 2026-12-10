@@ -50,7 +50,7 @@ Autorizaciones (`docs/SETUP.md`, «Autorizaciones»): `apruebo docs/specs/templa
 |---|---|---|---|
 | Tech Lead | Elegir opción (Q1), aprobar ADR si aplica RN-01, configurar reglas del proxy de entrada | Sí | Con credenciales individuales (S9); en producción solo él (S7); ningún agente accede |
 | Persona ejecutora (usuario o Tech Lead) | Ejecutar ráfagas y comprobaciones en desarrollo o UAT; git y `gh` | Sí | RN-12; nunca en producción |
-| Reviewer humano | Aprobar el PR de cada fase | Sí | Distinto del autor (U3, B3); quién: Ronald, de forma excepcional bajo EXC-005 (#13) |
+| Reviewer humano | Aprobar el PR de cada fase | Sí | Distinto del autor (U3, B3); quién: `oztacen` (reviewer humano independiente) |
 | Developer | Implementar la opción elegida | Sí | Spec reaprobada para Fase 2 |
 | Developer | Crear servicios externos, usar credenciales, desplegar, ejecutar git, `gh` o ráfagas | No | RN-01, RN-12 |
 | Reviewer (agente) | Editar archivos | No | Verifica diff y evidencia; su veredicto no sustituye al reviewer humano |
@@ -266,7 +266,7 @@ gh pr create --base main --title "[E2-04-F1] Evaluación de opciones de rate lim
 - Q4. Confirmar o corregir los valores iniciales propuestos.
 - Q5. ¿Qué cabecera de IP confiable sobrescribe el proxy de entrada de Dokploy (y Vercel en N1–N2)? Hasta verificarlo no hay límite por IP.
 - Q6. ¿Habrá un PostgreSQL local o desechable para probar O3 (RN-08)? Si no, AC-12 queda NO EJECUTADO.
-- Q7. Reviewer humano: ¿quién aprueba el PR de cada fase (distinto del autor, U3)? RESUELTA 2026-12-10: Ronald, de forma excepcional bajo EXC-005 (#13 de `mentec-governance`, vence el 2027-01-05).
+- Q7. Reviewer humano: ¿quién aprueba el PR de cada fase (distinto del autor, U3)? RESUELTA 2026-12-10: `oztacen`, reviewer humano independiente (EXC-005 cerrada el 2026-12-10).
 
 ## Condiciones de aceptación de release (para este tema)
 
@@ -278,4 +278,4 @@ gh pr create --base main --title "[E2-04-F1] Evaluación de opciones de rate lim
 
 ## Definition of Done
 
-AC de la fase con evidencia en el veredicto del agente reviewer y PR aprobado por un reviewer humano distinto del autor (U3, B3); quién: Ronald, de forma excepcional bajo EXC-005 (#13). Lo no ejecutado figura como NO EJECUTADO con su motivo; un PASS exige comando, fecha y salida (Equivalencia con estados de evidencia (`GOVERNANCE.md` §9, «Resultados de prueba»): PASS con comando, fecha y salida = CONFIRMADO; PASS sin alguno de esos datos = REPORTADO; FAIL = hallazgo CONFIRMADO; NO EJECUTADO = NO VERIFICADO.). Git, `gh` y las ráfagas los ejecutó una persona (RN-12). Rama y PR según `## Rama y PR`. Fase 1: diff limitado a los dos documentos. Fase 2: diff limitado a los archivos de su plan. El PR de Fase 2 no declara «UAT no aplicable» si altera el comportamiento observable de acciones o del webhook (`docs/SETUP.md`, «Obligatoriedad y UAT no aplicable»).
+AC de la fase con evidencia en el veredicto del agente reviewer y PR aprobado por un reviewer humano distinto del autor (U3, B3); quién: `oztacen` (reviewer humano independiente). Lo no ejecutado figura como NO EJECUTADO con su motivo; un PASS exige comando, fecha y salida (Equivalencia con estados de evidencia (`GOVERNANCE.md` §9, «Resultados de prueba»): PASS con comando, fecha y salida = CONFIRMADO; PASS sin alguno de esos datos = REPORTADO; FAIL = hallazgo CONFIRMADO; NO EJECUTADO = NO VERIFICADO.). Git, `gh` y las ráfagas los ejecutó una persona (RN-12). Rama y PR según `## Rama y PR`. Fase 1: diff limitado a los dos documentos. Fase 2: diff limitado a los archivos de su plan. El PR de Fase 2 no declara «UAT no aplicable» si altera el comportamiento observable de acciones o del webhook (`docs/SETUP.md`, «Obligatoriedad y UAT no aplicable»).

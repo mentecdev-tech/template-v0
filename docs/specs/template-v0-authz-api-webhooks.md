@@ -60,7 +60,7 @@ Autorizaciones (`docs/SETUP.md`, «Autorizaciones»): `apruebo docs/specs/templa
 | Emisor firmado (Svix) | `POST /api/webhooks/clerk` | Sí | Firma y timestamp válidos |
 | Cualquier otro | `POST /api/webhooks/clerk` | No | 400 `invalid` |
 | Persona ejecutora (usuario o Tech Lead) | Comprobaciones en despliegue (P7), verificación de Restricted (RN-10), git y `gh` | Sí | RN-12; cuentas sintéticas; nunca producción |
-| Reviewer humano | Aprobar el PR de cada fase | Sí | Distinto del autor (U3, B3); quién: Ronald, de forma excepcional bajo EXC-005 (#13) |
+| Reviewer humano | Aprobar el PR de cada fase | Sí | Distinto del autor (U3, B3); quién: `oztacen` (reviewer humano independiente) |
 | Developer | git, `gh`, `curl` contra despliegues | No | RN-12 |
 
 ## Diagnóstico verificado (AS-IS, 2026-12-10, commit `c2eae70`)
@@ -330,7 +330,7 @@ gh pr create --base main --title "[E2-03-F1] Inventario de autorización, prueba
 - Q3. ¿Se acepta que la comprobación de `Origin` de las acciones sea la de Next por defecto, o se fija `serverActions.allowedOrigins` por derivado? Verificable solo en despliegue (P7).
 - Q4. ¿Se mantiene la decisión de no deduplicar por `svix-id` (`sync-3-webhooks.md:106`) ahora que el análisis de W-6 confirma que depende de la idempotencia de un único tipo de evento?
 - Q5. Resuelta por RN-10 y D2: una persona verifica el modo Restricted y lo registra en la evidencia; en los derivados entra en el checklist de E3-02. Sigue abierta: ¿con qué frecuencia se repite la verificación (por ejemplo, en la auditoría mensual)?
-- Q6. Reviewer humano: ¿quién aprueba el PR de cada fase (distinto del autor, U3)? RESUELTA 2026-12-10: Ronald, de forma excepcional bajo EXC-005 (#13 de `mentec-governance`, vence el 2027-01-05).
+- Q6. Reviewer humano: ¿quién aprueba el PR de cada fase (distinto del autor, U3)? RESUELTA 2026-12-10: `oztacen`, reviewer humano independiente (EXC-005 cerrada el 2026-12-10).
 
 ## Condiciones de aceptación de release (para este tema)
 
@@ -347,4 +347,4 @@ gh pr create --base main --title "[E2-03-F1] Inventario de autorización, prueba
 
 ## Definition of Done
 
-AC de la fase con evidencia en el veredicto del agente reviewer y PR aprobado por un reviewer humano distinto del autor (U3, B3); quién: Ronald, de forma excepcional bajo EXC-005 (#13). Lo no ejecutado figura como NO EJECUTADO con su motivo; un PASS exige comando, fecha y salida (Equivalencia con estados de evidencia (`GOVERNANCE.md` §9, «Resultados de prueba»): PASS con comando, fecha y salida = CONFIRMADO; PASS sin alguno de esos datos = REPORTADO; FAIL = hallazgo CONFIRMADO; NO EJECUTADO = NO VERIFICADO.). Git, `gh` y las peticiones a despliegues las ejecutó una persona (RN-12). Rama y PR según `## Rama y PR`. Fase 1: diff limitado a los doce archivos del plan, sin cambios de código de producción. El PR de Fase 1 puede declarar «UAT no aplicable» solo si cumple `docs/SETUP.md` («Obligatoriedad y UAT no aplicable»): solo añade pruebas y documentos sin cambiar comportamiento; ante duda, el gate funcional es obligatorio. El PR de Fase 2 cambia comportamiento observable de `/api/*` y no declara «UAT no aplicable».
+AC de la fase con evidencia en el veredicto del agente reviewer y PR aprobado por un reviewer humano distinto del autor (U3, B3); quién: `oztacen` (reviewer humano independiente). Lo no ejecutado figura como NO EJECUTADO con su motivo; un PASS exige comando, fecha y salida (Equivalencia con estados de evidencia (`GOVERNANCE.md` §9, «Resultados de prueba»): PASS con comando, fecha y salida = CONFIRMADO; PASS sin alguno de esos datos = REPORTADO; FAIL = hallazgo CONFIRMADO; NO EJECUTADO = NO VERIFICADO.). Git, `gh` y las peticiones a despliegues las ejecutó una persona (RN-12). Rama y PR según `## Rama y PR`. Fase 1: diff limitado a los doce archivos del plan, sin cambios de código de producción. El PR de Fase 1 puede declarar «UAT no aplicable» solo si cumple `docs/SETUP.md` («Obligatoriedad y UAT no aplicable»): solo añade pruebas y documentos sin cambiar comportamiento; ante duda, el gate funcional es obligatorio. El PR de Fase 2 cambia comportamiento observable de `/api/*` y no declara «UAT no aplicable».

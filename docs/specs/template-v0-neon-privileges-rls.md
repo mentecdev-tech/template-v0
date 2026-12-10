@@ -29,7 +29,7 @@ Referencia: `mentec-governance` v0.3 (`GOVERNANCE.md`, `standards/01`, `standard
 - **Clasificación:** se evalúa contra la columna N3 y R3. Plantilla base: N2 que aplica los controles de N3 y deja resuelto el camino de R3 (`GOVERNANCE.md` §3, «Plantillas»).
 - **Roles:** las decisiones técnicas y de datos (Q1 a Q6) y las excepciones son del Tech Lead; un cambio de alcance es del Project Owner (`GOVERNANCE.md` §2, §7). Acceso a producción y migraciones en producción: solo el Tech Lead, por PR revisado (S7). En R3/R4, cada cambio necesita reviewer independiente más visto bueno del Tech Lead (§7). El usuario aprueba y firma la spec en el mecanismo SDD.
 - **Rama y PR:** una fase = una tarea = una rama = un PR (`standards/01`). Ramas: Fase 1 `docs/e2-07-f1-privilegios-rls-decision`; Fase 2 `security/e2-07-f2-minimo-privilegio`. Título `[E2-07] Descripción`. Cuerpo con 3 secciones: qué cambia · cómo se probó · riesgos o pendientes.
-- **Revisión:** además del veredicto del agente reviewer, el PR requiere la aprobación de un reviewer humano distinto del autor (U3, B3). Quién es: Ronald, de forma excepcional bajo EXC-005 (issue #13 de `mentec-governance`, vence el 2027-01-05).
+- **Revisión:** además del veredicto del agente reviewer, el PR requiere la aprobación de un reviewer humano distinto del autor (U3, B3). Quién es: `oztacen`, reviewer humano independiente desde el 2026-12-10 (EXC-005 cerrada el 2026-12-10).
 - **Evidencia:** un PASS exige comando, fecha y salida. Equivalencia con estados de evidencia (`GOVERNANCE.md` §9, «Resultados de prueba»): PASS con comando, fecha y salida = CONFIRMADO; PASS sin alguno de esos datos = REPORTADO; FAIL = hallazgo CONFIRMADO; NO EJECUTADO = NO VERIFICADO.
 - **Riesgo aceptado:** no implementar mínimo privilegio o RLS, o cualquier otro riesgo aceptado, va por una excepción §8: issue con la etiqueta `excepcion` en `mentec-governance` (qué no se cumple · por qué · mitigación · hasta cuándo), evaluada y aprobada por el Tech Lead, con vencimiento. Esta spec no crea registros propios.
 - **Git y acciones remotas:** ningún agente ejecuta git ni `gh` que modifique nada, ni se conecta a una base, ni crea roles; esos pasos están en `## Comandos exactos del usuario` y los ejecuta una persona. Un agente solo ejecuta lectura: git `status`, `log`, `diff`, `show`, `rev-parse`; `gh pr view|list|diff`, `issue view|list`, `run view|list` y `gh api` solo con GET (`standards/01`, «Ejecución de Git»).
@@ -65,7 +65,7 @@ Referencia: `mentec-governance` v0.3 (`GOVERNANCE.md`, `standards/01`, `standard
 | Tech Lead | Decidir Q1 a Q6; aprobar excepciones §8; crear roles y aplicar la migración en UAT y producción N3+/R3+ | Sí | Tras PR revisado (S7, RN-10) y respaldo verificado (RN-09) |
 | Operador del derivado | Crear roles y URLs en desarrollo; confirmar la base desechable | Sí | En su consola o por SQL; nunca en el repo |
 | Persona del equipo | git y `gh`; ejecutar las pruebas sobre la base desechable | Sí | `standards/01`; ningún agente |
-| Reviewer humano | Aprobar el PR de cada fase | Sí | Distinto del autor (U3, B3); quién: Ronald, de forma excepcional bajo EXC-005 (#13) |
+| Reviewer humano | Aprobar el PR de cada fase | Sí | Distinto del autor (U3, B3); quién: `oztacen` (reviewer humano independiente) |
 | Developer (agente) | Crear roles, contraseñas, aplicar SQL en una base, git o `gh` que modifique | No | RN-02, RN-04, `standards/01` |
 | Reviewer (agente) | Editar archivos | No | Verifica diff y evidencia |
 
@@ -299,7 +299,7 @@ DISPOSABLE_DB_CONFIRM=<host-de-la-base-desechable> DATABASE_URL=<url-del-rol-run
 - Q4. (Tech Lead) Nombres de roles, quién los crea en desarrollo, qué rol usa `db:grant-superadmin` y si la migración falla o avisa cuando los roles no existen.
 - Q5. ¿Qué mecanismo de base desechable se usa (PostgreSQL local con proxy WebSocket compatible, rama desechable propia del derivado en Neon, o ninguno)? Sin mecanismo, P4 a P6 quedan NO EJECUTADO.
 - Q6. (Tech Lead) Derivados con datos existentes: ¿política para cambiar el dueño de las tablas, o solo `GRANT` sobre las actuales?
-- Q7. Reviewer humano: ¿quién aprueba los PR de esta spec (distinto del autor, U3)? RESUELTA 2026-12-10: Ronald, de forma excepcional bajo EXC-005 (#13 de `mentec-governance`).
+- Q7. Reviewer humano: ¿quién aprueba los PR de esta spec (distinto del autor, U3)? RESUELTA 2026-12-10: `oztacen`, reviewer humano independiente (EXC-005 cerrada el 2026-12-10).
 - Q8. Clasificación R del template (E0-06, D7): mientras no se fije, la Fase 2 queda bloqueada.
 
 ## Condiciones de aceptación de release (para este tema)

@@ -19,7 +19,7 @@ Referencia: `mentec-governance` v0.3 (`GOVERNANCE.md`, `standards/01`, `standard
 - **Clasificación:** se evalúa contra la columna N3 y R3. Plantilla base: N2 que aplica los controles de N3 y deja resuelto el camino de R3 (`GOVERNANCE.md` §3, «Plantillas»).
 - **Roles:** un cambio de alcance del diseño es del Project Owner; un cambio en la matriz de permisos es técnico y de seguridad, del Tech Lead (`GOVERNANCE.md` §2, §7). El usuario aprueba y firma la spec en el mecanismo SDD.
 - **Rama y PR:** una fase = una tarea = una rama = un PR (`standards/01`). Rama `docs/e2-08-users-management-design`. Título `[E2-08] Spec de diseño de gestión de usuarios`. Cuerpo con 3 secciones: qué cambia · cómo se probó · riesgos o pendientes.
-- **Revisión:** además del veredicto del agente reviewer, el PR requiere la aprobación de un reviewer humano distinto del autor (U3, B3). Quién es: Ronald, de forma excepcional bajo EXC-005 (issue #13 de `mentec-governance`, vence el 2027-01-05).
+- **Revisión:** además del veredicto del agente reviewer, el PR requiere la aprobación de un reviewer humano distinto del autor (U3, B3). Quién es: `oztacen`, reviewer humano independiente desde el 2026-12-10 (EXC-005 cerrada el 2026-12-10).
 - **Evidencia:** un PASS exige comando, fecha y salida. Equivalencia con estados de evidencia (`GOVERNANCE.md` §9, «Resultados de prueba»): PASS con comando, fecha y salida = CONFIRMADO; PASS sin alguno de esos datos = REPORTADO; FAIL = hallazgo CONFIRMADO; NO EJECUTADO = NO VERIFICADO.
 - **Riesgo aceptado:** cualquier riesgo aceptado va por una excepción §8 (issue `excepcion` en `mentec-governance`, Tech Lead, con vencimiento).
 - **Git y acciones remotas:** ningún agente ejecuta git ni `gh` que modifique nada; esos pasos están en `## Comandos exactos del usuario`. Un agente solo ejecuta lectura: git `status`, `log`, `diff`, `show`, `rev-parse`; `gh pr view|list|diff`, `issue view|list`, `run view|list` y `gh api` solo con GET (`standards/01`, «Ejecución de Git»).
@@ -371,6 +371,6 @@ gh pr create --base main --title "[E2-08] Spec de diseño de gestión de usuario
 Cerradas por el usuario el 2026-11-07: fuente = sistema de Apple (SF Pro, Inter de respaldo); tema oscuro = sí, con la paleta de esta spec.
 
 - P3 (cerrada, verificada en el repositorio el 2026-12-10): los campos opcionales del perfil se guardan en PostgreSQL, tabla `user_profiles` (`db/migrations/0002_user_profiles.sql`) y campos personalizados en `user_profile_custom_fields` (`db/migrations/0004_user_profile_custom_fields.sql`), accedidos solo por `modules/account/services/profile.service.ts`; las preferencias de interfaz (tema y similares) se guardan en `localStorage` del navegador (`modules/account/utils/uiPreferences.ts`:27). No se usa metadata de Clerk.
-- Reviewer humano: ¿quién aprueba el PR de esta spec (distinto del autor, U3)? RESUELTA 2026-12-10: Ronald, de forma excepcional bajo EXC-005 (#13 de `mentec-governance`).
+- Reviewer humano: ¿quién aprueba el PR de esta spec (distinto del autor, U3)? RESUELTA 2026-12-10: `oztacen`, reviewer humano independiente (EXC-005 cerrada el 2026-12-10).
 - Cuenta dueña del archivo de Figma: NO VERIFICADO. ¿Debe estar en una cuenta de MENTEC?
 - Frames 05 y 14 de Figma: ¿quién los actualiza para reflejar D37 y cuándo? PENDIENTE.
