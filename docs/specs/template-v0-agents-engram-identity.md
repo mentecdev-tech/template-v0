@@ -1,7 +1,7 @@
 # Template V0: reglas para agentes e identidad de Engram (E0-04)
 
 - Módulo: template-v0
-- Estado: borrador
+- Estado: aprobado
 - ID: SPEC-template-v0-agents-engram-identity
 - Riesgo: bajo (solo texto y configuración; no cambia código de la aplicación). Toca `AGENTS.md`, que es archivo de gobierno del repositorio.
 - Ruta: SDD-LITE (un archivo de gobierno, un archivo de configuración nuevo y una nota fuera del repositorio)
@@ -181,12 +181,10 @@ Plantilla segura, escalable y reutilizable alineada al gobierno MENTEC, de la qu
 
 ## Plan de tareas
 
-| ID | Tarea | Archivos | Quién |
-|---|---|---|---|
-| T1 | Crear `.engram/config.json` | `.engram/config.json` | developer (tras `apruebo` y firma) |
-| T2 | Anteponer las reglas en `AGENTS.md` | `AGENTS.md` | developer (tras `autorizo gobierno` y firma de gobierno) |
-| T3 | Crear `Inicio.md` y `.engram/config.json` en el vault | fuera del repositorio | usuario |
-| T4 | Verificar P1 a P6 y entregar evidencia | — | reviewer + usuario |
+- [ ] T1. Crear `.engram/config.json`. Archivos: `.engram/config.json`. Quién: developer, tras `apruebo` y firma.
+- [ ] T2. Anteponer las reglas en `AGENTS.md`. Archivos: `AGENTS.md`. Quién: developer, tras `autorizo gobierno` y firma de gobierno.
+- [ ] T3. Crear `Inicio.md` y `.engram/config.json` en el vault. Archivos: fuera del repositorio. Quién: usuario.
+- [ ] T4. Verificar P1 a P7 y entregar evidencia. Quién: reviewer y usuario.
 
 ## Comandos exactos del usuario
 
