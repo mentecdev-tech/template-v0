@@ -1,6 +1,6 @@
 # Roadmap Template V0
 
-- Estado: PROPUESTO (pendiente de aprobación del propietario)
+- Estado: PROPUESTO (pendiente de aprobación del Tech Lead)
 - Fecha: 2026-12-10
 - Alcance: consolidar `mentecdev-tech/template-v0` como plantilla base oficial de MENTEC, alineada al gobierno `mentecdev-tech/mentec-governance` v0.3.
 - Fuente de tareas: este documento ordena el trabajo. Una vez aprobado, cada fila se carga como tarea en Linear (`standards/02`: las tareas viven en Linear). Este archivo no reemplaza a Linear ni a las specs.
@@ -10,7 +10,7 @@
   - Ninguna spec se implementa sin `apruebo` + firma `.sig`; los archivos de gobierno además necesitan `autorizo gobierno` + `.gov.sig` (`docs/SETUP.md` §3).
   - Estados de evidencia: CONFIRMADO, REPORTADO, PROPUESTO, PENDIENTE, NO VERIFICADO, NO APLICA (`GOVERNANCE.md` §9). Ninguna prueba se cierra por razonamiento ni por un CI que no la ejecutó.
 
-## 0. Decisiones del propietario (bloquean etapas posteriores)
+## 0. Decisiones del Tech Lead (bloquean etapas posteriores)
 
 | ID | Decisión | Opciones | Bloquea |
 |---|---|---|---|
@@ -32,14 +32,14 @@
 
 | ID | Tarea | Regla | Quién ejecuta | Estado |
 |---|---|---|---|---|
-| E0-01 | Separar el trabajo local en 9 ramas desde `main`: roadmap, 7 specs `template-v0-*` y `users-management-design` (diseño Figma heredado, fuera de la secuencia numerada). Una rama y un PR `[E0-01]` por archivo | U2, U3, `standards/01` | Propietario | PASOS 0–2 HECHOS 2026-12-10 (usuario): Gitleaks 8.30.1 instalado; prueba SHA-256 CONFIRMADA (positivo `github-pat` con exit=1 y commit de 64 caracteres; negativo `no leaks found` con exit=0). RUNBOOK v2 PREPARADO 2026-12-10 (revisado contra `standards/01`; Gitleaks 8.30.1 por winget con prueba en un repo SHA-256 desechable; escaneo de archivos y de cada commit antes del push; respaldo verificado con sha256sum; cada commit comparado con el respaldo; orden E2-01 a E2-08 del roadmap); pendiente de ejecución humana. Un commit o PR no aprueba ninguna spec |
-| E0-02 | Verificar `0 0` al iniciar y cerrar cada sesión | U7 | Propietario | INICIO ACREDITADO 2026-12-10 (ejecutó el usuario): toplevel correcto, `sha256`, remoto `mentecdev-tech/template-v0`, cuenta activa `mentecdev-tech`, `git fetch`, `main` con `0 0` y solo los 9 archivos de E0-01 pendientes. Falta el cierre (paso 7). Hallazgo: los dos tokens de `gh` (`mentecdev-tech` y `ronalehm`) son OAuth con `repo`, `workflow`, `gist` y `read:org` (S4, P1 de tokens amplios) |
-| E0-03 | Verificar cada spec contra los controles S1–S14 (`standards/03`) y los bloqueantes B1–B8 antes de aprobarla | Nota Engram #101 | Agente propone, propietario aprueba | HECHO 2026-12-10: ninguna spec está lista; detalle en la sección "Resultado de E0-03" |
-| E0-04 | Crear `.engram/config.json` con `project_name` y registrar `project_id` en `AGENTS.md` e `Inicio.md` (Obsidian) | U8, `standards/02`, `standards/07` | Agente prepara; `AGENTS.md` es gobierno y requiere `autorizo gobierno` | PENDIENTE |
-| E0-05 | Actualizar `README.md`: hoy se titula "Template V2 PRO"; debe decir template-v0, su propósito y su estado técnico | U5 | Agente con spec o modo build | PENDIENTE |
+| E0-01 | Separar el trabajo local en 9 ramas desde `main`: roadmap, 7 specs `template-v0-*` y `users-management-design` (diseño Figma heredado, fuera de la secuencia numerada). Una rama y un PR `[E0-01]` por archivo | U2, U3, `standards/01` | Usuario (Tech Lead) | HECHO 2026-12-10 (ejecutó el usuario; el agente verificó en lectura): Gitleaks 8.30.1 CONFIRMADO con SHA-256 (positivo exit=1 y commit de 64 caracteres; negativo exit=0); 9 archivos escaneados sin hallazgos; respaldo `~/mentec-backups/template-v0-e0-01-20261210-024644` verificado 9/9 al crearlo y al cierre; 9 ramas `docs/e0-01-*` con 1 archivo y 1 commit cada una, idénticas al respaldo (sha256, 9/9); PR #4 (roadmap), #5–#11 (E2-01 a E2-07) y #12 (E2-08) con `checks` y `audit` SUCCESS. Desvío: en la rama del roadmap el push se hizo después de un `STOP` causado por un error del agente en el runbook (formato `hash *ruta` de `sha256sum`); contenido idéntico y Gitleaks posterior sin hallazgos; registrado en INC-001 (#14). Un commit o PR no aprueba ninguna spec |
+| E0-02 | Verificar `0 0` al iniciar y cerrar cada sesión | U7 | Usuario (Tech Lead) | HECHO 2026-12-10 (ejecutó el usuario): inicio y cierre con `main` en `0 0` y árbol limpio. Hallazgo: los tokens de `gh` de `mentecdev-tech` y `ronalehm` son OAuth con `repo`, `workflow`, `gist` y `read:org` (S4; P1 de tokens amplios, abierto) |
+| E0-03 | Verificar cada spec contra los controles S1–S14 (`standards/03`) y los bloqueantes B1–B8 antes de aprobarla | Nota Engram #101 | Agente propone, Tech Lead aprueba | HECHO 2026-12-10: ninguna spec está lista; detalle en la sección "Resultado de E0-03" |
+| E0-04 | Crear `.engram/config.json` con `project_name` y registrar `project_id` en `AGENTS.md` e `Inicio.md` (Obsidian) | U8, `standards/02`, `standards/07` | Agente prepara; `AGENTS.md` es gobierno y requiere `autorizo gobierno` | PROPUESTO 2026-12-10: `.engram/config.json` con `"project_name": "template-v0"` y sección de reglas en `AGENTS.md` basada en `templates/tecnica/AGENTS.md` del gobierno. Gate: spec en borrador, `apruebo` con firma SSH y `autorizo gobierno`. NO VERIFICADO: que el `project_id` de Obsidian sea `template-v0` |
+| E0-05 | Actualizar `README.md`: hoy se titula "Template V2 PRO"; debe decir template-v0, su propósito y su estado técnico | U5 | Agente con spec o modo build | EN REVISIÓN 2026-12-10: PR #13 `[E0-05]` (rama `docs/e0-05-readme-template-v0`, solo `README.md`), tabla AS-IS/TO-BE sin declarar implementados los controles del roadmap; `checks` y `audit` SUCCESS. Hallazgo aparte: `package.json` sigue con `"name": "next-js-template"` |
 | E0-06 | Clasificar el template (N/R) y abrir el dictamen inicial como issue `auditoria` en `mentec-governance`, con IAE y bloqueantes | `GOVERNANCE.md` §3 y §9 | Tech Lead | HECHO 2026-12-10: issue #11 [AUD-001] en `mentec-governance`. Resultado: L2 (IAE 50 %), bloqueante B4 por la importación directa a main (c2eae70). Brechas de esta sesión: P1 camino R3 (S6, S8) · P1 gitleaks S13 · P2 U5/U6/U8 · P2 S12 y CI en main. B4 cubierto por EXC-004 (issue #12, creada 07:10Z). Del Tech Lead: B4, D1 sin aplicar (correo e IDs de Neon DEV públicos), U3/S3b, tokens amplios (S4), alertas de Dependabot (S14) |
 | E0-07 | Proponer al Tech Lead corregir `standards/01` "Estado de verificación": Dependabot crea PRs de versión, pero las actualizaciones de seguridad están desactivadas | `GOVERNANCE.md` §7 | Tech Lead | HECHO: incorporado en G1 (PR #9 de `mentec-governance`) |
-| E0-08 | Registrar los desvíos de la sesión del 2026-12-10: el agente ejecutó git y `gh`, usó una rama `ci/`, un commit sin alcance y un PR sin formato `[ID]` | `standards/01` | Propietario decide si es incidente | EVIDENCIA 2026-12-10: PR #3 (`ci/sha256-check`, commit `7a1834e581a5` "docs: add sha256 ci probe note", creado 05:28Z y cerrado sin merge 05:41Z por un agente con la cuenta `mentecdev-tech`, comentario de evidencia, rama borrada). Impacto: ninguno en `main`, datos ni secretos. Propuesta: issue `incidente` (S11) con prioridad P2 (registrado como INC-001, issue #14 de `mentec-governance`, 2026-12-10), ligado al hallazgo P1 de tokens amplios usados por agentes. Además, 2026-12-10: el agente usó `git branch -vv`, `git ls-remote` y `git config --get` (solo lectura, fuera de la lista de `standards/01`). Decide el propietario |
+| E0-08 | Registrar los desvíos de la sesión del 2026-12-10: el agente ejecutó git y `gh`, usó una rama `ci/`, un commit sin alcance y un PR sin formato `[ID]` | `standards/01` | Tech Lead decide si es incidente | HECHO 2026-12-10: INC-001 (#14 en `mentec-governance`, P2, ligado al P1 de tokens amplios) con medidas correctivas y preventivas; comentario con el desvío del push después del `STOP` en E0-01 |
 
 ### Resultado de E0-03 (2026-12-10)
 
@@ -102,6 +102,7 @@ Siguen como PROPUESTO en `GOVERNANCE.md` §10, y mientras tanto los definen las 
 | E1-01 | PR #3: evidencia de CI con SHA-256 conservada en el comentario de cierre (run 48479787149) | CONFIRMADO |
 | E1-02 | PR #2 (TypeScript 7.0.2): mantener bloqueado. Causa: "typescript-eslint does not support TS 7.0" (peer `<6.1.0` vía `eslint-config-next`). Ignorar la versión mayor en `dependabot.yml` (spec `template-v0-repo-governance`, T5) | CONFIRMADO causa · PENDIENTE ignore |
 | E1-03 | PR #1 (12 actualizaciones): inventario completo (6 de 12 identificadas), notas de seguridad y regresión local antes de pedir merge | PENDIENTE |
+| E1-04 | PR #4 a #13 de la Etapa 0 (roadmap, 8 specs en borrador y README): CI en verde; revisión y merge humanos bajo EXC-005. El merge no aprueba ninguna spec | PENDIENTE: revisión y merge del usuario |
 
 ## Etapa 2. Specs en borrador, en orden de ejecución
 
