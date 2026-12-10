@@ -17,7 +17,7 @@
 | D1 | Correo personal en `docs/specs/approvals.jsonl` (36 apariciones) y `docs/evidence/template-v2-phase-b.md`, en repositorio público | **APLICADA 2026-12-10T07:15Z:** el usuario ejecutó `gh repo edit … --visibility private`. Verificado con `gh api repos/mentecdev-tech/template-v0`: `visibility=private`, `is_template=true`. El escaneo de secretos y la protección de push estaban `enabled` antes del cambio; ahora la API ya no los devuelve (CONFIRMADO). Que se perdieran por el plan gratuito es NO VERIFICADO; se comprueba en Settings → Code security. S3b se sustituye por gitleaks local (S13) y B4 verificado en auditoría. Pasar a privado no borra la exposición previa: sigue la rotación de Neon DEV (H-10) | E3-03 (sigue: los derivados nacen sin artefactos del origen) |
 | D11 | Plataforma de las specs | **DECIDIDA 2026-12-10:** Neon queda como base de demo; las specs se escriben sobre PostgreSQL genérico; derivados N3/N4 en Docker + Dokploy sobre Proxmox, R3/R4 con PostgreSQL propio en Proxmox; Vercel solo N1–N2 | — |
 | D12 | `users-management-design` | **DECIDIDA 2026-12-10:** corregir y mantener | — |
-| D13 | Reviewer humano de los PR (U3, B3) | **DECIDIDA 2026-12-10:** de forma excepcional revisa el usuario (Ronald), porque nadie más tiene cuenta de GitHub. Cubierta por EXC-005 (issue #13 de `mentec-governance`, vence el 2027-01-05), creada por el usuario. El título se corrigió de [EXC-004] a [EXC-005] porque el #12 ya usaba EXC-004 (verificado con `gh issue list`). Al incorporarse la segunda cuenta: `CODEOWNERS` y 1 aprobación en el ruleset | Merge de todos los PR |
+| D13 | Reviewer humano de los PR (U3, B3) | **ACTUALIZADA 2026-12-10:** revisa `oztacen`, otra persona con su propia cuenta (confirmado por el usuario; colaborador con permiso `write`). Aprobó y se mergearon los PR #4 a #13. `ronalehm` es la otra cuenta del usuario y no cuenta como reviewer. EXC-005 (#13 de `mentec-governance`) queda para cierre anticipado por una persona. Límite: con el repo privado en plan gratuito, los rulesets devuelven 403 ("Upgrade to GitHub Pro or make this repository public"), así que la aprobación obligatoria no se puede forzar técnicamente | Merge de todos los PR |
 | D2 | Política de alta de usuarios | **DECIDIDA 2026-12-10:** solo invitación, con Clerk en modo Restricted (propietario: "si. para demo"). `users-access-request` no se porta al template | — |
 | D3 | Visibilidad del repositorio | Público · privado. NO VERIFICADO: protección de ramas y escaneo de secretos podrían ser de pago en privados (`GOVERNANCE.md` §10) | E2-02 |
 | D4 | CSP efectiva, rate limiting, RLS y mínimo privilegio | Implementar · aceptar el riesgo solo como excepción §8 (issue `excepcion`, Tech Lead, vencimiento; regla vigente desde G1) | E2-04, E2-06, E2-07 |
@@ -36,7 +36,7 @@
 | E0-02 | Verificar `0 0` al iniciar y cerrar cada sesión | U7 | Usuario (Tech Lead) | HECHO 2026-12-10 (ejecutó el usuario): inicio y cierre con `main` en `0 0` y árbol limpio. Hallazgo: los tokens de `gh` de `mentecdev-tech` y `ronalehm` son OAuth con `repo`, `workflow`, `gist` y `read:org` (S4; P1 de tokens amplios, abierto) |
 | E0-03 | Verificar cada spec contra los controles S1–S14 (`standards/03`) y los bloqueantes B1–B8 antes de aprobarla | Nota Engram #101 | Agente propone, Tech Lead aprueba | HECHO 2026-12-10: ninguna spec está lista; detalle en la sección "Resultado de E0-03" |
 | E0-04 | Crear `.engram/config.json` con `project_name` y registrar `project_id` en `AGENTS.md` e `Inicio.md` (Obsidian) | U8, `standards/02`, `standards/07` | Agente prepara; `AGENTS.md` es gobierno y requiere `autorizo gobierno` | PROPUESTO 2026-12-10: `.engram/config.json` con `"project_name": "template-v0"` y sección de reglas en `AGENTS.md` basada en `templates/tecnica/AGENTS.md` del gobierno. Gate: spec en borrador, `apruebo` con firma SSH y `autorizo gobierno`. NO VERIFICADO: que el `project_id` de Obsidian sea `template-v0` |
-| E0-05 | Actualizar `README.md`: hoy se titula "Template V2 PRO"; debe decir template-v0, su propósito y su estado técnico | U5 | Agente con spec o modo build | EN REVISIÓN 2026-12-10: PR #13 `[E0-05]` (rama `docs/e0-05-readme-template-v0`, solo `README.md`), tabla AS-IS/TO-BE sin declarar implementados los controles del roadmap; `checks` y `audit` SUCCESS. Hallazgo aparte: `package.json` sigue con `"name": "next-js-template"` |
+| E0-05 | Actualizar `README.md`: hoy se titula "Template V2 PRO"; debe decir template-v0, su propósito y su estado técnico | U5 | Agente con spec o modo build | HECHO 2026-12-10: PR #13 aprobado por `oztacen` y mergeado (14:36Z) con CI en verde. Hallazgo aparte: `package.json` sigue con `"name": "next-js-template"` |
 | E0-06 | Clasificar el template (N/R) y abrir el dictamen inicial como issue `auditoria` en `mentec-governance`, con IAE y bloqueantes | `GOVERNANCE.md` §3 y §9 | Tech Lead | HECHO 2026-12-10: issue #11 [AUD-001] en `mentec-governance`. Resultado: L2 (IAE 50 %), bloqueante B4 por la importación directa a main (c2eae70). Brechas de esta sesión: P1 camino R3 (S6, S8) · P1 gitleaks S13 · P2 U5/U6/U8 · P2 S12 y CI en main. B4 cubierto por EXC-004 (issue #12, creada 07:10Z). Del Tech Lead: B4, D1 sin aplicar (correo e IDs de Neon DEV públicos), U3/S3b, tokens amplios (S4), alertas de Dependabot (S14) |
 | E0-07 | Proponer al Tech Lead corregir `standards/01` "Estado de verificación": Dependabot crea PRs de versión, pero las actualizaciones de seguridad están desactivadas | `GOVERNANCE.md` §7 | Tech Lead | HECHO: incorporado en G1 (PR #9 de `mentec-governance`) |
 | E0-08 | Registrar los desvíos de la sesión del 2026-12-10: el agente ejecutó git y `gh`, usó una rama `ci/`, un commit sin alcance y un PR sin formato `[ID]` | `standards/01` | Tech Lead decide si es incidente | HECHO 2026-12-10: INC-001 (#14 en `mentec-governance`, P2, ligado al P1 de tokens amplios) con medidas correctivas y preventivas; comentario con el desvío del push después del `STOP` en E0-01 |
@@ -56,7 +56,7 @@ Fuentes: dos revisores independientes de solo lectura en esta sesión y la audit
 | `template-v0-neon-privileges-rls` | REQUIERE CAMBIOS; Fase 2 bloqueada hasta fijar R | Separar el modelo de roles PostgreSQL de Neon (R3/R4 van en Proxmox). Respaldo verificado antes de `0006` (S8, B5). En N3+ el operador es el Tech Lead (S7). Contraseñas en Bitwarden y Dokploy. El inventario de tablas suma los contadores de rate limiting y la tabla de auditoría |
 | `users-management-design` | REQUIERE CAMBIOS | Destino `ronalehm/next-js-template-v2` (U1): pasa a `mentecdev-tech/template-v0`, con referencias a rutas locales. La matriz deja al admin cambiar roles, contra D37 (`auth-clerk-neon.md`:228, "Cambiar rol es solo de superadmin"). P3 ya está resuelta por la migración `0002`. Normalizar la cabecera |
 
-**Estado tras la corrección del 2026-12-10:** se aplicaron las correcciones transversales y los cambios propios que no dependen del PR de `mentec-governance`. Verificado en disco: las 8 siguen en borrador, no queda "propietario" ni "autorización expresa", y cada una tiene su sección de rama y PR y el reviewer humano como pregunta abierta. AC finales:
+**Estado tras la corrección del 2026-12-10:** se aplicaron las correcciones transversales y los cambios propios que no dependen del PR de `mentec-governance`. Verificado en disco: las 8 siguen en borrador, no queda "propietario" ni "autorización expresa", y cada una tiene su sección de rama y PR y el reviewer humano, hoy resuelto (D13). AC finales:
 
 | Spec | AC |
 |---|---|
@@ -101,8 +101,8 @@ Siguen como PROPUESTO en `GOVERNANCE.md` §10, y mientras tanto los definen las 
 |---|---|---|
 | E1-01 | PR #3: evidencia de CI con SHA-256 conservada en el comentario de cierre (run 48479787149) | CONFIRMADO |
 | E1-02 | PR #2 (TypeScript 7.0.2): mantener bloqueado. Causa: "typescript-eslint does not support TS 7.0" (peer `<6.1.0` vía `eslint-config-next`). Ignorar la versión mayor en `dependabot.yml` (spec `template-v0-repo-governance`, T5) | CONFIRMADO causa · PENDIENTE ignore |
-| E1-03 | PR #1 (12 actualizaciones): inventario completo (6 de 12 identificadas), notas de seguridad y regresión local antes de pedir merge | PENDIENTE |
-| E1-04 | PR #4 a #13 de la Etapa 0 (roadmap, 8 specs en borrador y README): CI en verde; revisión y merge humanos bajo EXC-005. El merge no aprueba ninguna spec | PENDIENTE: revisión y merge del usuario |
+| E1-03 | PR #1 (Dependabot, 12 actualizaciones). Inventario completo: `@clerk/nextjs` 7.10.0→7.12.2, `@neondatabase/serverless` 1.2.1→1.2.2, `@tanstack/react-query` 5.107.1→5.108.6, `axios` 1.21.1→1.22.0, `lucide-react` 1.73.0→1.88.0, `next` 16.4.6→16.5.0, `@types/node` 26.6.6→26.6.11, `@types/react` 19.3.0→19.3.3, `eslint` 10.15.0→10.16.0, `eslint-config-next` 16.4.6→16.5.0, `shadcn` 4.23.0→4.24.1, `vitest` 5.1.0→5.1.2. Seguridad: `gh api advisories` (2026-12-10) sin advisories para las versiones actuales de los 10 paquetes consultados; es mantenimiento, no corrección de seguridad. CI `checks` y `audit` SUCCESS | Inventario y notas HECHOS; PENDIENTE regresión local y decisión de merge |
+| E1-04 | PR #4 a #13 de la Etapa 0 (roadmap, 8 specs en borrador y README): CI en verde; revisión y merge humanos bajo EXC-005. El merge no aprueba ninguna spec | HECHO 2026-12-10: los 10 PR aprobados por `oztacen`, revisión independiente de agente sin bloqueos, CI en verde y mergeados con `--merge` entre 14:35Z y 14:41Z; `main` en `0d76f37`, `0 0`. Las 8 specs siguen en borrador |
 
 ## Etapa 2. Specs en borrador, en orden de ejecución
 
@@ -110,13 +110,13 @@ Orden aprobado (Engram #101): una spec = una rama = un PR; la siguiente rama nac
 
 | Orden | ID | Spec | Fases | Depende de | Decisiones |
 |---|---|---|---|---|---|
-| 1 | E2-01 | `template-v0-sha256-ready` (23 AC) | F1 pruebas locales · F2 rendimiento 1.000/10.000/100.000 commits, integraciones externas y Git 3.0 cuando haya versión | — | D9, D10 |
-| 2 | E2-02 | `template-v0-repo-governance` (17 AC) | F1 matriz de seguridad, `SECURITY.md`, `CODEOWNERS`, `dependabot.yml`, fijación de Actions, propuesta de ruleset, PRs #1/#2 | E0-01 | D3, D5, D6 |
-| 3 | E2-03 | `template-v0-authz-api-webhooks` (17 AC) | F1 inventario de rutas y acciones con tests negativos · F2 endurecimiento | E2-02 | D2 (Clerk Restricted, Q5) |
+| 1 | E2-01 | `template-v0-sha256-ready` (25 AC) | F1 pruebas locales · F2 rendimiento 1.000/10.000/100.000 commits, integraciones externas y Git 3.0 cuando haya versión | — | D9, D10 |
+| 2 | E2-02 | `template-v0-repo-governance` (18 AC) | F1 matriz de seguridad, `SECURITY.md`, `CODEOWNERS`, `dependabot.yml`, fijación de Actions, propuesta de ruleset, PRs #1/#2 | E0-01 | D3, D5, D6. Dependencia: rulesets no disponibles con repo privado en plan gratuito (403) |
+| 3 | E2-03 | `template-v0-authz-api-webhooks` (19 AC) | F1 inventario de rutas y acciones con tests negativos · F2 endurecimiento | E2-02 | D2 (Clerk Restricted, Q5) |
 | 4 | E2-04 | `template-v0-rate-limiting` (13 AC) | F1 decisión · F2 implementación | E2-03 (inventario) | D4 |
-| 5 | E2-05 | `template-v0-audit-logs-secrets-deps` (23 AC) | F1 logs · F2 dependencias · F3 secretos | E2-02 (`dependabot.yml`) | — |
-| 6 | E2-06 | `template-v0-csp-hsts` (18 AC) | F1 medición y HSTS sobre HTTPS real · F2 CSP efectiva con política propia | E2-02, E2-04 | D4 |
-| 7 | E2-07 | `template-v0-neon-privileges-rls` (18 AC) | F1 decisión · F2 mínimo privilegio | — | D4 |
+| 5 | E2-05 | `template-v0-audit-logs-secrets-deps` (25 AC) | F1 logs · F2 dependencias · F3 secretos | E2-02 (`dependabot.yml`) | — |
+| 6 | E2-06 | `template-v0-csp-hsts` (19 AC) | F1 medición y HSTS sobre HTTPS real · F2 CSP efectiva con política propia | E2-02, E2-04 | D4 |
+| 7 | E2-07 | `template-v0-neon-privileges-rls` (21 AC) | F1 decisión · F2 mínimo privilegio | — | D4 |
 | 8 | E2-08 | `users-management-design` (diseño Figma) | Independiente; no toca `lib/roles.ts` hasta cerrar E2-07 | — | — |
 
 ## Etapa 3. Specs por redactar
@@ -182,5 +182,5 @@ Fuentes: inventario de `template-v2-pro/docs/specs` (2026-12-10) y memoria Engra
 |---|---|---|
 | Credencial de Neon DEV de `template-v2-pro` expuesta en registros de sesión | P0 | Rotación comprometida al 2026-12-31 (`GOVERNANCE.md` §10) |
 | Engram y vault sin respaldo fuera de la estación | P0 | PENDIENTE |
-| Tokens de `gh` con scopes amplios usados por agentes | P1 | PENDIENTE |
+| Tokens de `gh` con scopes amplios usados por agentes | P1 | PENDIENTE: confirmado 2026-12-10, tokens OAuth de `mentecdev-tech` y `ronalehm` con `repo`, `workflow`, `gist` y `read:org`. Relacionado con INC-001 (#14) |
 | Otra sesión trabajando sobre las mismas specs (Engram #101) | — | Coordinar antes de editar specs |
