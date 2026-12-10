@@ -32,7 +32,7 @@ Referencia: `mentec-governance` v0.3 (`GOVERNANCE.md`, `standards/01`, `standard
 - **Clasificación:** se evalúa contra la columna N3 y R3. Plantilla base: N2 que aplica los controles de N3 y deja resuelto el camino de R3 (`GOVERNANCE.md` §3, «Plantillas»).
 - **Roles:** las decisiones técnicas y de seguridad de esta spec (Q1 a Q7) y las excepciones son del Tech Lead; un cambio de alcance es del Project Owner (`GOVERNANCE.md` §2, §7). El usuario aprueba y firma la spec en el mecanismo SDD.
 - **Rama y PR:** una fase = una tarea = una rama = un PR (`standards/01`). Ramas: Fase 1 `security/e2-05-f1-logs-auditoria`; Fase 2 `security/e2-05-f2-dependencias`; Fase 3 `security/e2-05-f3-secretos`. Título `[E2-05] Descripción` (por ejemplo `[E2-05] Fase 1: logs sin message en auth y perfil`). Cuerpo con 3 secciones: qué cambia · cómo se probó · riesgos o pendientes.
-- **Revisión:** además del veredicto del agente reviewer, el PR requiere la aprobación de un reviewer humano distinto del autor (U3, B3). Quién es: Ronald, de forma excepcional bajo EXC-005 (issue #13 de `mentec-governance`, vence el 2027-01-05).
+- **Revisión:** además del veredicto del agente reviewer, el PR requiere la aprobación de un reviewer humano distinto del autor (U3, B3). Quién es: `oztacen`, reviewer humano independiente desde el 2026-12-10 (EXC-005 cerrada el 2026-12-10).
 - **Evidencia:** un PASS exige comando, fecha y salida. Equivalencia con estados de evidencia (`GOVERNANCE.md` §9, «Resultados de prueba»): PASS con comando, fecha y salida = CONFIRMADO; PASS sin alguno de esos datos = REPORTADO; FAIL = hallazgo CONFIRMADO; NO EJECUTADO = NO VERIFICADO.
 - **Riesgo aceptado:** todo riesgo o residual aceptado va por una excepción §8: issue con la etiqueta `excepcion` en `mentec-governance` (qué no se cumple · por qué · mitigación · hasta cuándo), evaluada y aprobada por el Tech Lead, con vencimiento. Esta spec no crea registros propios.
 - **Git y acciones remotas:** ningún agente ejecuta git ni `gh` que modifique nada (commits, ramas, push, PR, repositorios o ramas desechables con commits remotos) ni acciones remotas; esos pasos están en `## Comandos exactos del usuario` y los ejecuta una persona. Un agente solo ejecuta lectura: git `status`, `log`, `diff`, `show`, `rev-parse`; `gh pr view|list|diff`, `issue view|list`, `run view|list` y `gh api` solo con GET (`standards/01`, «Ejecución de Git»).
@@ -76,7 +76,7 @@ La Fase 1 contradice solo el siguiente punto de decisiones firmadas, que se sust
 | Tech Lead | Decidir Q1 a Q7; evaluar y aprobar excepciones §8 | Sí | `GOVERNANCE.md` §2, §7, §8; si es el autor del cambio, otra persona |
 | Project Owner | Aprobar un cambio de alcance de esta spec | Sí | `GOVERNANCE.md` §7 |
 | Persona del equipo | Ejecutar git y `gh`, la consulta de solo lectura de GitHub, el escaneo del historial, las pruebas negativas con repositorios o ramas desechables, abrir issues `incidente` o `excepcion`, rotar credenciales | Sí | `standards/01` («Ejecución de Git»); ningún agente |
-| Reviewer humano | Aprobar el PR de cada fase | Sí | Distinto del autor (U3, B3); quién: Ronald, de forma excepcional bajo EXC-005 (#13) |
+| Reviewer humano | Aprobar el PR de cada fase | Sí | Distinto del autor (U3, B3); quién: `oztacen` (reviewer humano independiente) |
 | Developer (agente) | Implementar la fase aprobada | Sí | Spec aprobada y firmada |
 | Developer (agente) | git o `gh` que modifique, acciones remotas, rotar secretos, usar credenciales reales | No | RN-10, RN-14, `standards/01` |
 | Reviewer (agente) | Editar archivos | No | Verifica diff y evidencia |
@@ -377,7 +377,7 @@ d=$(mktemp -d) && git -C "$d" init --object-format=sha256 && git -C "$d" rev-par
 - Q6. (Tech Lead) ¿Se adopta gitleaks también en CI? Si sí, fijación por SHA de la acción o descarga del binario con checksum (coordinada con Q5 de `template-v0-repo-governance`).
 - Q7. ¿Quién escanea con gitleaks el historial de la plantilla anterior y dónde se registra el resultado sin exponer secretos?
 - Q8. ¿Qué base desechable se usará para la hipótesis L5 (P3)? Sin ella queda NO EJECUTADO.
-- Q9. Reviewer humano: ¿quién aprueba los PR de esta spec (distinto del autor, U3)? RESUELTA 2026-12-10: Ronald, de forma excepcional bajo EXC-005 (#13 de `mentec-governance`).
+- Q9. Reviewer humano: ¿quién aprueba los PR de esta spec (distinto del autor, U3)? RESUELTA 2026-12-10: `oztacen`, reviewer humano independiente (EXC-005 cerrada el 2026-12-10).
 
 ## Condiciones de aceptación de release (para este tema)
 

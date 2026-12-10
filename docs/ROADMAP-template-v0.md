@@ -17,7 +17,7 @@
 | D1 | Correo personal en `docs/specs/approvals.jsonl` (36 apariciones) y `docs/evidence/template-v2-phase-b.md`, en repositorio público | **APLICADA 2026-12-10T07:15Z:** el usuario ejecutó `gh repo edit … --visibility private`. Verificado con `gh api repos/mentecdev-tech/template-v0`: `visibility=private`, `is_template=true`. El escaneo de secretos y la protección de push estaban `enabled` antes del cambio; ahora la API ya no los devuelve (CONFIRMADO). Que se perdieran por el plan gratuito es NO VERIFICADO; se comprueba en Settings → Code security. S3b se sustituye por gitleaks local (S13) y B4 verificado en auditoría. Pasar a privado no borra la exposición previa: sigue la rotación de Neon DEV (H-10) | E3-03 (sigue: los derivados nacen sin artefactos del origen) |
 | D11 | Plataforma de las specs | **DECIDIDA 2026-12-10:** Neon queda como base de demo; las specs se escriben sobre PostgreSQL genérico; derivados N3/N4 en Docker + Dokploy sobre Proxmox, R3/R4 con PostgreSQL propio en Proxmox; Vercel solo N1–N2 | — |
 | D12 | `users-management-design` | **DECIDIDA 2026-12-10:** corregir y mantener | — |
-| D13 | Reviewer humano de los PR (U3, B3) | **ACTUALIZADA 2026-12-10:** revisa `oztacen`, otra persona con su propia cuenta (confirmado por el usuario; colaborador con permiso `write`). Aprobó y se mergearon los PR #4 a #13. `ronalehm` es la otra cuenta del usuario y no cuenta como reviewer. EXC-005 (#13 de `mentec-governance`) queda para cierre anticipado por una persona. Límite: con el repo privado en plan gratuito, los rulesets devuelven 403 ("Upgrade to GitHub Pro or make this repository public"), así que la aprobación obligatoria no se puede forzar técnicamente | Merge de todos los PR |
+| D13 | Reviewer humano de los PR (U3, B3) | **ACTUALIZADA 2026-12-10:** revisa `oztacen`, otra persona con su propia cuenta (confirmado por el usuario; colaborador con permiso `write`). Aprobó y se mergearon los PR #4 a #13. `ronalehm` es la otra cuenta del usuario y no cuenta como reviewer. EXC-005 (#13 de `mentec-governance`) cerrada el 2026-12-10 15:44Z por una persona. Límite: con el repo privado en plan gratuito, los rulesets devuelven 403 ("Upgrade to GitHub Pro or make this repository public"), así que la aprobación obligatoria no se puede forzar técnicamente | Merge de todos los PR |
 | D2 | Política de alta de usuarios | **DECIDIDA 2026-12-10:** solo invitación, con Clerk en modo Restricted (propietario: "si. para demo"). `users-access-request` no se porta al template | — |
 | D3 | Visibilidad del repositorio | Público · privado. NO VERIFICADO: protección de ramas y escaneo de secretos podrían ser de pago en privados (`GOVERNANCE.md` §10) | E2-02 |
 | D4 | CSP efectiva, rate limiting, RLS y mínimo privilegio | Implementar · aceptar el riesgo solo como excepción §8 (issue `excepcion`, Tech Lead, vencimiento; regla vigente desde G1) | E2-04, E2-06, E2-07 |
@@ -69,7 +69,7 @@ Fuentes: dos revisores independientes de solo lectura en esta sesión y la audit
 | `neon-privileges-rls` | 21 |
 | `users-management-design` | 8 CA |
 
-Pendiente para aprobarlas: revisar los IDs de rama y PR (`E2-0x`) cuando las tareas estén en Linear. D13 (EXC-005) y el merge de G1 ya están resueltos.
+Pendiente para aprobarlas: revisar los IDs de rama y PR (`E2-0x`) cuando las tareas estén en Linear. D13 (reviewer `oztacen`) y el merge de G1 ya están resueltos.
 
 **Correcciones transversales (una sola vez en todas las specs):**
 1. "Propietario" no es un rol del gobierno: se usa Tech Lead o Project Owner (`GOVERNANCE.md` §2).

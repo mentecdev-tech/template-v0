@@ -37,7 +37,7 @@ Referencia: `mentec-governance` v0.3 (`GOVERNANCE.md`, `standards/01`, `standard
 - **Roles:** las decisiones técnicas y de seguridad (Q1 a Q3) y las excepciones son del Tech Lead; un cambio de alcance es del Project Owner (`GOVERNANCE.md` §2, §7). El despliegue a producción requiere autorización del Tech Lead (S7, `standards/04`). El usuario aprueba y firma la spec en el mecanismo SDD.
 - **Derivados R3/R4:** un cambio de esta spec aplicado en un derivado R3/R4 necesita reviewer independiente más visto bueno del Tech Lead (si el Tech Lead es el autor, otra persona) (`GOVERNANCE.md` §7).
 - **Rama y PR:** una fase = una tarea = una rama = un PR (`standards/01`). Ramas: Fase 1 `security/e2-06-f1-csp-report-only-hsts`; Fase 2 `security/e2-06-f2-csp-efectiva`. Título `[E2-06] Descripción`. Cuerpo con 3 secciones: qué cambia · cómo se probó · riesgos o pendientes.
-- **Revisión:** además del veredicto del agente reviewer, el PR requiere la aprobación de un reviewer humano distinto del autor (U3, B3). Quién es: Ronald, de forma excepcional bajo EXC-005 (issue #13 de `mentec-governance`, vence el 2027-01-05).
+- **Revisión:** además del veredicto del agente reviewer, el PR requiere la aprobación de un reviewer humano distinto del autor (U3, B3). Quién es: `oztacen`, reviewer humano independiente desde el 2026-12-10 (EXC-005 cerrada el 2026-12-10).
 - **Evidencia:** un PASS exige comando, fecha y salida. Equivalencia con estados de evidencia (`GOVERNANCE.md` §9, «Resultados de prueba»): PASS con comando, fecha y salida = CONFIRMADO; PASS sin alguno de esos datos = REPORTADO; FAIL = hallazgo CONFIRMADO; NO EJECUTADO = NO VERIFICADO.
 - **Riesgo aceptado:** todo riesgo aceptado (seguir en Report-Only, `style-src 'unsafe-inline'`, opción transitoria, SEC-1-ADJ-01) va por una excepción §8: issue con la etiqueta `excepcion` en `mentec-governance`, evaluada y aprobada por el Tech Lead, con vencimiento. Esta spec no crea registros propios.
 - **Git y acciones remotas:** ningún agente ejecuta git ni `gh` que modifique nada, ni despliega, ni accede a un despliegue; esos pasos están en `## Comandos exactos del usuario` y los ejecuta una persona. Una reversión (volver a Report-Only) la commitea una persona. Un agente solo ejecuta lectura: git `status`, `log`, `diff`, `show`, `rev-parse`; `gh pr view|list|diff`, `issue view|list`, `run view|list` y `gh api` solo con GET (`standards/01`, «Ejecución de Git»).
@@ -66,7 +66,7 @@ Referencia: `mentec-governance` v0.3 (`GOVERNANCE.md`, `standards/01`, `standard
 |---|---|---|---|
 | Tech Lead | Decidir Q1 a Q3; evaluar y aprobar excepciones §8; autorizar despliegue a producción | Sí | `GOVERNANCE.md` §2, §7, §8; S7 |
 | Persona del equipo | Ejecutar `curl -I`, el recorrido D4 y el negativo de registro en el entorno de pruebas; git y `gh`; commitear una reversión | Sí | Con cuentas sintéticas; puede guiarla el agente `product` en modo asistido; ningún agente accede al despliegue |
-| Reviewer humano | Aprobar el PR de cada fase | Sí | Distinto del autor (U3, B3); quién: Ronald, de forma excepcional bajo EXC-005 (#13) |
+| Reviewer humano | Aprobar el PR de cada fase | Sí | Distinto del autor (U3, B3); quién: `oztacen` (reviewer humano independiente) |
 | Developer (agente) | Editar `proxy.ts`, `next.config.ts` y sus tests | Sí | Spec aprobada y firmada, solo la fase actual |
 | Developer (agente) | Desplegar, tocar Vercel, Dokploy, Traefik o Cloudflare, usar credenciales, git o `gh` que modifique | No | Fuera de alcance; `standards/01` |
 | Reviewer (agente) | Editar archivos | No | Verifica diff real, ejecuta las pruebas locales y exige evidencia manual |
@@ -285,7 +285,7 @@ curl -sI http://<HOST>/ | head -n 5
 - Q2. (Tech Lead) Estrategia de la CSP efectiva (Fase 2). A: política propia con hash del script de tema y `script-src` por orígenes, sin `unsafe-inline`, manteniendo render estático (viabilidad por medir, depende de los scripts inline de Next, A10). B: `strict: true` de Clerk con nonce, render dinámico global y sin PPR (SEC-1 D8). C: transitoria, `'unsafe-inline'` con `script-src` restringido a orígenes (quita `https:`/`http:`), con excepción §8. D: seguir en Report-Only con excepción §8. La Fase 1 mide A.
 - Q3. (Tech Lead) Endpoint de reportes (D12): sin endpoint (evidencia manual), `reportTo` hacia un servicio externo que se designe (sin credenciales en el repo), o ruta propia (exige RN-05).
 - Q4. ¿Qué entorno HTTPS de pruebas usa el template (preview de Vercel, válido solo N1–N2) y quién ejecuta el recorrido con cuentas sintéticas? Mientras no exista, P4, P5 y P10 quedan NO EJECUTADO.
-- Q5. Reviewer humano: ¿quién aprueba los PR de esta spec (distinto del autor, U3)? RESUELTA 2026-12-10: Ronald, de forma excepcional bajo EXC-005 (#13 de `mentec-governance`).
+- Q5. Reviewer humano: ¿quién aprueba los PR de esta spec (distinto del autor, U3)? RESUELTA 2026-12-10: `oztacen`, reviewer humano independiente (EXC-005 cerrada el 2026-12-10).
 - Q6. Dado que el template se evalúa contra N3, ¿necesita una verificación de referencia en un UAT sobre Dokploy (incluido si Traefik/Dokploy emiten HSTS, A13), o basta con exigirla a cada derivado N3/N4 en su checklist?
 
 ## Condiciones de aceptación de release (para este tema)
