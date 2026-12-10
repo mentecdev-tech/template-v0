@@ -1,14 +1,35 @@
-# Template V2 PRO
+# Template V0 (MENTEC)
 
-Plantilla base reutilizable para proyectos independientes desarrollados con Next.js, Clerk, Neon y un flujo de trabajo gobernado por **SDD (Spec Driven Development)** y **ODD-LIGHT**. El repositorio de la plantilla no es una aplicación de producción: cada derivado debe mantener identidad, repositorio, credenciales, base de datos y despliegue propios.
+Plantilla base oficial de MENTEC (`mentecdev-tech/template-v0`) para proyectos independientes desarrollados con Next.js, Clerk y PostgreSQL, con un flujo de trabajo gobernado por **SDD (Spec Driven Development)** y **ODD-LIGHT**. Proviene de Template V2 PRO (`ronalehm/next-js-template-v2`), importado en un único commit con formato de objetos SHA-256. El repositorio de la plantilla no es una aplicación de producción: cada derivado mantiene identidad, repositorio, credenciales, base de datos y despliegue propios.
+
+Este proyecto sigue el gobierno de MENTEC: <https://github.com/mentecdev-tech/mentec-governance>. El plan de trabajo vigente es [`docs/ROADMAP-template-v0.md`](docs/ROADMAP-template-v0.md).
+
+## Estado del template
+
+**Etapa:** 0, alineamiento al gobierno. Ninguna spec de seguridad del roadmap está aprobada ni implementada. **Clasificación:** plantilla base N2 que debe aplicar los controles de N3 y dejar resuelto el camino de R3, porque sus derivados los heredan (`GOVERNANCE.md` §3). **Dictamen inicial:** [AUD-001](https://github.com/mentecdev-tech/mentec-governance/issues/11), nivel L2.
+
+| Área | AS-IS (estado verificado) | TO-BE (objetivo, en el roadmap) |
+| --- | --- | --- |
+| Repositorio | Privado, formato de objetos `sha256`. `main` sin ruleset ni protección de rama | Ruleset en `main` con PR, 1 aprobación humana, checks obligatorios y sin bypass (E2-02) |
+| CI | GitHub Actions solo en `pull_request` a `main`: `checks` (lint, Vitest, build) y `audit` (`npm audit --omit=dev --audit-level=high`) | Disparo también en `main` y Actions fijadas por SHA (E2-02) |
+| Secretos | Sin secretos en el repositorio. Gitleaks probado con SHA-256 en la estación del Tech Lead, pero no integrado | Gitleaks en pre-commit (S13) y opcional en CI (E2-05) |
+| Dependencias | Dependabot abre PR de versión; alertas y actualizaciones de seguridad desactivadas | Dependabot con alertas de seguridad (S14) y política de advisories críticas (E2-02, E2-05) |
+| Autenticación | Clerk. Política decidida: alta solo por invitación con Clerk en modo Restricted; se configura en el panel de Clerk de cada derivado | Modo Restricted verificado por una persona y denegación por defecto en `/api/*` (E2-03) |
+| Cabeceras | CSP en modo Report-Only (`proxy.ts`). HSTS solo en producción (`next.config.ts`) | CSP efectiva con política propia y HSTS verificado sobre HTTPS real (E2-06) |
+| Rate limiting | No implementado | Definido e implementado según plataforma (E2-04) |
+| Base de datos | Neon como base de demo (`@neondatabase/serverless`). Sin RLS ni separación de roles de base de datos | Mínimo privilegio y RLS sobre PostgreSQL genérico; R3/R4 con PostgreSQL propio en Proxmox (E2-07). Compatibilidad del driver con PostgreSQL estándar: NO VERIFICADO |
+| Despliegue | Sin despliegue del template | Derivados N1–N2: Vercel. N3/N4: Docker + Dokploy sobre Proxmox (`standards/06`) |
+| Logs y auditoría | Algunos registros de error incluyen el mensaje original | Logs sin datos sensibles y registro de auditoría (E2-05) |
+| Agentes | `AGENTS.md` solo con el bloque de Next.js | Reglas de agentes e identidad de Engram en `AGENTS.md` (E0-04) |
+
+Los controles de la columna TO-BE **no están implementados** hasta que su spec se apruebe, se implemente y se verifique con evidencia (comando, fecha y salida).
 
 ## Arquitectura de reutilización
 
 ```text
-Template V2 PRO (código base y gobierno de desarrollo)
-  ├── AppMADRE        → Git, Clerk, Neon y Vercel propios
-  ├── CRM-IA          → Git, Clerk, Neon y Vercel propios
-  └── Proyecto futuro → Git, Clerk, Neon y Vercel propios
+Template V0 (código base y gobierno de desarrollo)
+  ├── Derivado N1–N2 → Git, Clerk, PostgreSQL y Vercel propios
+  └── Derivado N3–N4 → Git, Clerk, PostgreSQL propio y Docker + Dokploy sobre Proxmox
 ```
 
 **No reutilizar secretos, conexiones, usuarios administrativos ni firmas locales del origen.** Las aprobaciones y autorizaciones de SDD son específicas de la raíz del proyecto, la fase y la firma del aprobador; no se heredan como permisos válidos de un derivado.
@@ -28,15 +49,15 @@ Template V2 PRO (código base y gobierno de desarrollo)
 
 ## Cómo crear un proyecto independiente
 
-**Objetivo:** obtener un repositorio propio, con identidad, gobierno SDD, instancia Clerk, base Neon y posterior despliegue independientes. No basta con ejecutar `git clone` sobre el repositorio de origen: ese comando deja `origin` apuntando a Template V2 PRO y conserva su historial.
+**Objetivo:** obtener un repositorio propio, con identidad, gobierno SDD, instancia Clerk, base Neon y posterior despliegue independientes. No basta con ejecutar `git clone` sobre el repositorio de origen: ese comando deja `origin` apuntando a Template V0 y conserva su historial.
 
 ### Paso 1. Crear el repositorio del proyecto
 
-**Ruta validada por el propietario:** utilizar el agente de replicación aislada ya probado o el procedimiento manual **Bootstrap B1 v1.2**. Sus nombres, comandos y evidencia deben enlazarse desde una ubicación estable antes de declararlos incluidos en una Release; este README no inventa una invocación del agente ni sustituye el manual.
+**Ruta reportada como validada en Template V2 PRO (NO VERIFICADO en template-v0):** utilizar el agente de replicación aislada ya probado o el procedimiento manual **Bootstrap B1 v1.2**. Sus nombres, comandos y evidencia deben enlazarse desde una ubicación estable antes de declararlos incluidos en una Release; este README no inventa una invocación del agente ni sustituye el manual.
 
-**Ruta nativa de GitHub (alternativa):** este repositorio tiene habilitado **Use this template**.
+**Ruta nativa de GitHub (alternativa):** este repositorio tiene habilitado **Use this template**. Como es privado, solo lo pueden usar las cuentas con acceso.
 
-1. Abrir [Template V2 PRO](https://github.com/ronalehm/next-js-template-v2) en GitHub y elegir **Use this template → Create a new repository**.
+1. Abrir [Template V0](https://github.com/mentecdev-tech/template-v0) en GitHub y elegir **Use this template → Create a new repository**.
 2. Seleccionar propietario, nombre y visibilidad del **nuevo** proyecto (por ejemplo, `proyecto-mbc`; mantenerlo privado si corresponde).
 3. Crear el repositorio y clonarlo desde **su nueva URL**, no desde la URL del Template. En PowerShell, desde la carpeta donde guardarás los proyectos:
 
@@ -88,9 +109,9 @@ Reemplazar `CORREO-DE-PRUEBA` por un correo realmente controlado en la instancia
 
 ### Paso 6. Trabajar y desplegar con identidad propia
 
-Crear ramas y PR **en el repositorio nuevo**, ejecutar Reviewer y CI, obtener las aprobaciones del proyecto y configurar Vercel/Cloudflare por entorno cuando corresponda. El despliegue es una etapa distinta de la instalación local. Para más detalles y requisitos de seguridad consulta [`docs/INSTALACION.md`](docs/INSTALACION.md) y el gobierno vigente de `main` del repositorio receptor.
+Crear ramas y PR **en el repositorio nuevo**, ejecutar Reviewer y CI, obtener las aprobaciones del proyecto y configurar el despliegue por entorno según su clasificación: Vercel para N1–N2; Docker + Dokploy sobre Proxmox para N3–N4 (`standards/06` del gobierno). El despliegue es una etapa distinta de la instalación local. Para más detalles y requisitos de seguridad consulta [`docs/INSTALACION.md`](docs/INSTALACION.md) y el gobierno vigente de `main` del repositorio receptor.
 
-**Pendiente de documentación de entrega:** incorporar el enlace verificable al manual B1 v1.2, el identificador/invocación del agente replicador y las evidencias de B2 y despliegue. Esos artefactos fueron reportados como probados por el propietario, pero este README no los presenta como archivos versionados cuando no lo están.
+**Pendiente de documentación de entrega:** incorporar el enlace verificable al manual B1 v1.2, el identificador/invocación del agente replicador y las evidencias de B2 y despliegue. Esos artefactos fueron reportados como probados en Template V2 PRO, pero este README no los presenta como archivos versionados cuando no lo están.
 
 ## Arranque de una copia ya independizada
 
@@ -182,9 +203,11 @@ El flujo real es:
 
 El flujo recomendado es: **rama de trabajo → PR → Reviewer → CI (`checks` + `audit`) → decisión humana de merge → sincronización de `main` local**. La plantilla de PR está en [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md).
 
-> **Estado verificado (25/11/2026):** `main` tiene activo el Ruleset `main-protection`: PR obligatorio, una aprobación, checks `checks` y `audit`, bloqueo de eliminación y force push, y actualización frente a `main` antes del merge. Esta protección pertenece al repositorio origen; cada repositorio derivado debe configurar su propia protección.
+> **Estado verificado (2026-12-10, `gh api`):** `main` de template-v0 **no tiene ruleset ni protección de rama**. El ruleset `main-protection` que describía versiones anteriores de este README pertenecía al repositorio de origen (Template V2 PRO). La protección está en el roadmap (E2-02). Mientras no exista otro reviewer con cuenta propia, la revisión humana de los PR de template-v0 se hace bajo la excepción [EXC-005](https://github.com/mentecdev-tech/mentec-governance/issues/13), con vencimiento el 2027-01-05. Cada repositorio derivado configura su propia protección.
 
-La propuesta de primera entrega y sus límites se documentan en [`docs/RELEASE-v0.1.0-PROPUESTA.md`](docs/RELEASE-v0.1.0-PROPUESTA.md). No publicar una GitHub Release ni afirmar «apto para producción» sin verificar su evidencia y obtener autorización del propietario.
+Git y `gh` que modifican estado los ejecuta una persona; los agentes preparan esos comandos y solo ejecutan comandos de lectura (`standards/01` del gobierno).
+
+La propuesta de primera entrega y sus límites se documentan en [`docs/RELEASE-v0.1.0-PROPUESTA.md`](docs/RELEASE-v0.1.0-PROPUESTA.md). No publicar una GitHub Release ni afirmar «apto para producción» sin verificar su evidencia y obtener la autorización del Tech Lead.
 
 ## Skills recomendadas (opcionales)
 
