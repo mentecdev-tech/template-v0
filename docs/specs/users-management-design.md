@@ -2,25 +2,45 @@
 
 - Módulo: users (+ shell del dashboard y cuenta)
 - Estado: borrador
-- Fuente: Figma "Gestión de usuarios — Template v2", https://www.figma.com/design/ihJfCObzth2fgdsWId9HBK (19 pantallas, aprobadas por el usuario el 2026-11-07)
-- Destino: Template v2 PRO (`ronalehm/next-js-template-v2`). La implementación y su plan de tareas van en `docs/specs/auth-clerk-neon.md` de ese repo (AUTH-2 y AUTH-3); esta spec es la referencia visual y de interacción.
+- ID: SPEC-users-management-design
+- Riesgo: medio (referencia de diseño sin código propio; describe la matriz de permisos por rol, cuya autorización real se implementa y prueba en el servidor según `auth-clerk-neon` D37)
+- Ruta: SDD-LITE (referencia visual y de interacción sin tareas de código; la implementación de permisos sigue SDD-ADVANCED en `docs/specs/auth-clerk-neon.md`)
+- Fase actual: Fase 1
+- Fuente: Figma "Gestión de usuarios — Template v2", https://www.figma.com/design/ihJfCObzth2fgdsWId9HBK (19 pantallas). El usuario aprobó las pantallas como diseño el 2026-11-07; esta spec sigue en borrador hasta su aprobación por el mecanismo SDD. Cuenta dueña del archivo de Figma: NO VERIFICADO.
+- Destino: `mentecdev-tech/template-v0` (U1). La implementación y su plan de tareas están en `docs/specs/auth-clerk-neon.md` de este repositorio (AUTH-2 y AUTH-3); esta spec es la referencia visual y de interacción.
 
 ## Objetivo
 Pasar la maqueta de Figma a una especificación implementable con shadcn/ui (Base UI) y Tailwind v4: tokens, tipografía, sombras, componentes, pantallas, estados, permisos por rol y movimiento, con estilo Apple.
 
+## Gobierno MENTEC, rama y PR
+
+Referencia: `mentec-governance` v0.3 (`GOVERNANCE.md`, `standards/01`, `standards/03`).
+
+- **Clasificación:** se evalúa contra la columna N3 y R3. Plantilla base: N2 que aplica los controles de N3 y deja resuelto el camino de R3 (`GOVERNANCE.md` §3, «Plantillas»).
+- **Roles:** un cambio de alcance del diseño es del Project Owner; un cambio en la matriz de permisos es técnico y de seguridad, del Tech Lead (`GOVERNANCE.md` §2, §7). El usuario aprueba y firma la spec en el mecanismo SDD.
+- **Rama y PR:** una fase = una tarea = una rama = un PR (`standards/01`). Rama `docs/e2-08-users-management-design`. Título `[E2-08] Spec de diseño de gestión de usuarios`. Cuerpo con 3 secciones: qué cambia · cómo se probó · riesgos o pendientes.
+- **Revisión:** además del veredicto del agente reviewer, el PR requiere la aprobación de un reviewer humano distinto del autor (U3, B3). Quién es: Ronald, de forma excepcional bajo EXC-005 (issue #13 de `mentec-governance`, vence el 2027-01-05).
+- **Evidencia:** un PASS exige comando, fecha y salida. Equivalencia con estados de evidencia (`GOVERNANCE.md` §9, «Resultados de prueba»): PASS con comando, fecha y salida = CONFIRMADO; PASS sin alguno de esos datos = REPORTADO; FAIL = hallazgo CONFIRMADO; NO EJECUTADO = NO VERIFICADO.
+- **Riesgo aceptado:** cualquier riesgo aceptado va por una excepción §8 (issue `excepcion` en `mentec-governance`, Tech Lead, con vencimiento).
+- **Git y acciones remotas:** ningún agente ejecuta git ni `gh` que modifique nada; esos pasos están en `## Comandos exactos del usuario`. Un agente solo ejecuta lectura: git `status`, `log`, `diff`, `show`, `rev-parse`; `gh pr view|list|diff`, `issue view|list`, `run view|list` y `gh api` solo con GET (`standards/01`, «Ejecución de Git»).
+- **Orden:** esta spec no toca `lib/roles.ts` ni `modules/users/utils/userPermissions.ts` hasta cerrar `template-v0-neon-privileges-rls` (E2-07, roadmap).
+
 ## Alcance
-- Incluye: tokens de diseño, mapeo a variables CSS de shadcn, 11 componentes, 19 pantallas, matriz de permisos por rol confirmada, reglas de movimiento y accesibilidad.
+- Incluye: tokens de diseño, mapeo a variables CSS de shadcn, 11 componentes, 19 pantallas, matriz de permisos por rol alineada a D37 de `docs/specs/auth-clerk-neon.md`, reglas de movimiento y accesibilidad.
 - Incluye también: tema oscuro (paleta en "Tokens de color (modo oscuro)") y la fuente del sistema de Apple como fuente de la plantilla (decisiones del usuario del 2026-11-07).
-- No incluye: modelo de datos, server actions, migraciones ni rutas exactas (van en la spec de Template v2), versión móvil.
+- No incluye: modelo de datos, server actions, migraciones ni rutas exactas (van en `docs/specs/auth-clerk-neon.md`), versión móvil, registro público.
+- Sin registro público: el alta es solo por invitación, con la instancia de Clerk en modo Restricted (D2 del roadmap, «para demo»; `auth-clerk-neon` D8). Ninguna pantalla ofrece registrarse; `/sign-up` solo sirve para aceptar una invitación.
 - Nota: el plan Starter de Figma solo permite un modo por colección y limita las llamadas del MCP. El tema oscuro está definido aquí, pero aún no tiene pantallas en Figma.
 
 ## Requisitos
-1. R1: la UI usa solo los tokens de este documento; nada de colores sueltos en componentes.
-2. R2: los componentes salen de shadcn/ui cuando existe un equivalente (tabla "Componentes"); los demás se componen con primitivas de shadcn.
-3. R3: cada pantalla reproduce el layout, los textos y los estados de su frame en Figma (tabla "Pantallas").
-4. R4: las acciones visibles dependen del rol según la matriz de permisos. La UI oculta lo que el rol no puede hacer, pero la autorización real se hace en el servidor.
-5. R5: el correo y la contraseña de otra persona nunca se pueden editar (Clerk no lo permite); en el detalle se muestran con candado y solo lectura.
-6. R6: el movimiento sigue la sección "Movimiento" y respeta `prefers-reduced-motion`.
+Los identificadores usan el prefijo REQ para no confundirse con los niveles de riesgo R1–R4 del gobierno.
+
+1. REQ-1: la UI usa solo los tokens de este documento; nada de colores sueltos en componentes.
+2. REQ-2: los componentes salen de shadcn/ui cuando existe un equivalente (tabla "Componentes"); los demás se componen con primitivas de shadcn.
+3. REQ-3: cada pantalla reproduce el layout, los textos y los estados de su frame en Figma (tabla "Pantallas"), salvo las diferencias con D37 indicadas en esa tabla, donde prevalece D37.
+4. REQ-4: las acciones visibles dependen del rol según la matriz de permisos. La UI oculta lo que el rol no puede hacer, pero la autorización real se hace en el servidor.
+5. REQ-5: el correo y la contraseña de otra persona nunca se pueden editar (Clerk no lo permite); en el detalle se muestran con candado y solo lectura.
+6. REQ-6: el movimiento sigue la sección "Movimiento" y respeta `prefers-reduced-motion`.
 
 ## Criterios de aceptación
 - [ ] CA1: con el sidebar expandido (260 px) se ven el logo, "Panel", los ítems y abajo a la izquierda el avatar, el nombre y el correo; al contraerlo (64 px) quedan el logo arriba, los iconos con tooltip y el avatar abajo.
@@ -28,7 +48,7 @@ Pasar la maqueta de Figma a una especificación implementable con shadcn/ui (Bas
 - [ ] CA3: la lista muestra buscador, filtro de estado, filtro de rol, orden, tabla, paginación y "Invitar usuario"; cada fila tiene Ver (ojo) y "…".
 - [ ] CA4: Ver abre el panel lateral de detalle de solo lectura; correo y contraseña llevan candado y la nota de seguridad.
 - [ ] CA5: los diálogos Invitar, Editar y Borrar, el selector de rol y el estado vacío coinciden con las pantallas 4, 5, 6, 14 y 7.
-- [ ] CA6: un admin no ve "…" en filas de superadmins, de otros admins ni en la suya, y su menú no tiene Borrar; un usuario no ve "Usuarios" en el sidebar.
+- [ ] CA6: un admin no ve "…" en filas de superadmins, de otros admins ni en la suya, su menú no tiene Borrar y en Editar no puede cambiar el rol (D37: cambiar rol es solo de superadmin); un usuario no ve "Usuarios" en el sidebar.
 - [ ] CA7: Perfil muestra solo los campos opcionales con valor, más la fila "+ Añadir información · Opcional"; Configuración tiene Apariencia, Idioma y región, e Interfaz y avisos.
 - [ ] CA8: el contraste del texto es ≥ 4.5:1 (salvo placeholders y deshabilitados), hay foco visible en todo control y el teclado abre y cierra menús y diálogos.
 
@@ -260,7 +280,7 @@ El sidebar es una capa translúcida (`--sidebar` + `backdrop-filter: blur(20px) 
 | 02 | Menú del avatar (`3:277`) | superadmin | menú de 236 sobre el pie (x 12, 6 px por encima): cabecera nombre/correo, separador, Ver perfil (resaltado), Configuración, separador, Cerrar sesión |
 | 03 | Acciones por fila (`3:542`) | superadmin | fila resaltada; menú de 200 alineado a la derecha del "…", 4 px debajo: Ver detalles, Editar, Inactivar/Activar, separador, Borrar (destructivo) |
 | 04 | Invitar usuario (`3:794`) | superadmin | velo + diálogo de 440: icono `user-plus` en círculo de 40 `--primary-soft`, "Invitar usuario", texto de ayuda, Correo (enfocado), Rol (selector), nota "Solo un superadmin puede invitar administradores.", Cancelar · Enviar invitación |
-| 05 | Editar usuario (`3:1074`) | superadmin | diálogo de 440: avatar M + nombre + "Activo · Último acceso…", Nombre y Apellido en dos columnas, Correo deshabilitado + "El correo lo cambia la propia persona desde su perfil.", Rol (selector) + "Solo un administrador o un superadmin puede cambiar el rol.", Cancelar · Guardar cambios |
+| 05 | Editar usuario (`3:1074`) | superadmin | diálogo de 440: avatar M + nombre + "Activo · Último acceso…", Nombre y Apellido en dos columnas, Correo deshabilitado + "El correo lo cambia la propia persona desde su perfil.", Rol (selector) + nota de rol, Cancelar · Guardar cambios. Diferencia con D37: el frame dice "Solo un administrador o un superadmin puede cambiar el rol."; prevalece D37 y el texto pasa a "Solo un superadmin puede cambiar el rol."; para un admin el selector de rol no se muestra o va deshabilitado. Actualizar el frame en Figma: PENDIENTE |
 | 06 | Confirmar borrar (`3:1362`) | superadmin | alerta de 340 centrada: `trash-2` en círculo de 48 `--destructive-soft`, "¿Borrar a Diego Rojas?", "Perderá el acceso de inmediato. Esta acción no se puede deshacer.", Cancelar · Borrar (mismo ancho) |
 | 07 | Búsqueda sin resultados (`3:1631`) | superadmin | buscador con "xavier"; en la tabla, bloque de 440 de alto centrado: lupa en círculo de 56, "Sin resultados para “xavier”", ayuda, botón plano "Quitar filtros"; paginación "0 resultados" |
 | 08 | Ver perfil (`4:1223`) | todos | columna de 720: tarjeta (avatar L, nombre Título, correo, rol + estado, "Cambiar foto"); grupos INFORMACIÓN PERSONAL (Nombre, Apellido, Teléfono, Cargo, "+ Añadir información · Opcional"), CORREOS (principal + "Añadir correo"), SEGURIDAD (Contraseña, Sesiones activas); filas de 44 con chevron |
@@ -269,7 +289,7 @@ El sidebar es una capa translúcida (`--sidebar` + `backdrop-filter: blur(20px) 
 | 11 | Usuario — sin permiso (`4:1482`) | user | centrado: candado en círculo de 56, "No tienes acceso a Usuarios", explicación, "Volver al inicio" |
 | 12 | Detalle de usuario (`7:1432`) | admin, superadmin | `sheet` de 420 a la derecha: "Detalle de usuario" + cerrar; avatar L, nombre, correo, rol + estado; CUENTA (Nombre, Apellido, Correo con candado, Contraseña •••• con candado, Rol) + nota "Por seguridad, solo Carla puede cambiar su correo o su contraseña desde su perfil."; ACTIVIDAD (Alta, Invitado por, Último acceso, Sesiones activas); abajo, Cerrar · Editar |
 | 13 | Barra lateral contraída (`8:1848`) | superadmin | igual que 01 con el sidebar de 64 y tooltip "Usuarios" |
-| 14 | Editar — cambiar rol (`8:1980`) | admin, superadmin | selector abierto del ancho del campo: ✓ Usuario "Acceso básico al panel"; Administrador "Gestiona usuarios" (resaltado); Superadmin deshabilitado "No se asigna desde el panel" |
+| 14 | Editar — cambiar rol (`8:1980`) | superadmin (el frame indica también admin; prevalece D37) | selector abierto del ancho del campo: ✓ Usuario "Acceso básico al panel"; Administrador "Gestiona usuarios" (resaltado); Superadmin deshabilitado "No se asigna desde el panel" |
 | 15 | Admin — lista (`9:2395`) | admin | igual que 01 con subtítulo "Puedes gestionar a quienes tienen rol Usuario"; sin "…" (el espacio se conserva) en las filas de superadmin, admins y la propia |
 | 16 | Admin — acciones por fila (`9:2619`) | admin | menú sin Borrar |
 | 17 | Usuario — inicio (`9:2916`) | user | sidebar solo con Inicio (activo); "Hola, Carla"; tarjetas TU CUENTA (avatar, rol, estado, "Ver perfil") y PREFERENCIAS (tema, idioma, zona horaria, "Configuración"); aviso con candado sobre el rol |
@@ -278,19 +298,21 @@ El sidebar es una capa translúcida (`--sidebar` + `backdrop-filter: blur(20px) 
 
 Componentes de referencia: frame "Componentes" (`2:43`). Datos de ejemplo: 8 usuarios genéricos; Ana Torres (superadmin), Bruno Díaz y Elena Vargas (admin), y el resto con rol Usuario.
 
-### Matriz de permisos (confirmada por el usuario el 2026-11-07)
+### Matriz de permisos (alineada a D37 de `docs/specs/auth-clerk-neon.md`)
+La matriz confirmada por el usuario el 2026-11-07 dejaba al admin cambiar el rol; D37 (`docs/specs/auth-clerk-neon.md`:219-228, «Cambiar rol es solo de superadmin») la sustituye en esa fila. La matriz vive en `modules/users/utils/userPermissions.ts`; `lib/roles.ts` no cambia (D37).
+
 | Acción | user | admin | superadmin |
 |---|---|---|---|
 | Ver Inicio, perfil, configuración, cerrar sesión | sí | sí | sí |
 | Ver la lista de usuarios y su detalle | no | sí | sí |
 | Invitar | no | con rol Usuario | Usuario o Administrador |
 | Editar nombre y apellido | no | de usuarios con rol Usuario | de usuarios y administradores |
-| Cambiar rol | no | Usuario ↔ Administrador, solo sobre usuarios con rol Usuario | Usuario ↔ Administrador |
+| Cambiar rol | no | no | Usuario ↔ Administrador, sobre filas Usuario y Administrador |
 | Inactivar / activar | no | a usuarios con rol Usuario | a usuarios y administradores |
 | Borrar | no | no | a usuarios y administradores |
 | Cambiar correo o contraseña de otra persona | no | no | no |
 
-Reglas: nadie cambia su propio rol, se inactiva ni se borra a sí mismo. El rol superadmin no se asigna desde el panel. Siempre queda al menos un superadmin activo. El correo y la contraseña los cambia solo su dueño desde Ver perfil.
+Reglas: nadie actúa sobre su propia fila ni sobre filas superadmin, y nadie asigna superadmin desde el panel (D37, D4). Siempre queda al menos un superadmin activo. El correo y la contraseña los cambia solo su dueño desde Ver perfil.
 
 ### Movimiento (Apple)
 - Respuesta inmediata al pulsar (`:active` → `scale(.97)` en 100 ms).
@@ -311,12 +333,44 @@ Reglas: nadie cambia su propio rol, se inactiva ni se borra a sí mismo. El rol 
 - `cn()` y `lucide-react`.
 
 ## Tests
-Sin unit tests de componentes presentacionales. La lógica de permisos (matriz) se prueba donde se implemente (`lib/roles.ts` en Template v2) con un caso por celda de la matriz y por cada regla.
+Sin unit tests de componentes presentacionales. La lógica de permisos (matriz) se prueba donde está implementada, `modules/users/utils/userPermissions.ts` (D37), con un caso por celda de la matriz y por cada regla.
 
 ## Plan de tareas
-Se define en `docs/specs/auth-clerk-neon.md` de Template v2 PRO (AUTH-2: shell, sidebar contraíble, menú del avatar, páginas de cuenta; AUTH-3: lista, detalle, diálogos, vistas por rol). Esta spec no lleva tareas de código propias.
+El plan de código está en `docs/specs/auth-clerk-neon.md` de este repositorio (AUTH-2: shell, sidebar contraíble, menú del avatar, páginas de cuenta; AUTH-3: lista, detalle, diálogos, vistas por rol). Esta spec no lleva tareas de código propias.
+
+### Fase 1
+- [ ] T1 — Integrar esta spec de diseño corregida · archivos: `docs/specs/users-management-design.md` · depende de: — · secuencial. Una rama y un PR (`docs/e2-08-users-management-design`); los pasos de git los ejecuta una persona.
+
+## Comandos exactos del usuario
+
+Los escribe y ejecuta solo una persona, en su sesión y su terminal. Ningún agente los ejecuta ni los envía.
+
+1. Aprobación funcional, en el chat (el usuario): `apruebo docs/specs/users-management-design.md`, seguida de la firma externa con el comando que imprime el hook (`docs/SETUP.md`, «Autorizaciones»).
+2. Verificación al iniciar (`standards/01`; debe dar `0 0` y la cuenta activa de `gh` debe ser la dueña del repositorio, `mentecdev-tech`), rama, commit, push y PR. El cuerpo del PR tiene 3 secciones: qué cambia · cómo se probó · riesgos o pendientes. El merge lo hace una persona después de la aprobación del reviewer humano:
+
+```bash
+git rev-parse --show-toplevel
+git remote -v
+git branch --show-current
+git fetch
+git rev-list --left-right --count 'HEAD...@{upstream}'
+git status -sb
+gh auth status
+git switch main
+git pull --ff-only
+git switch -c docs/e2-08-users-management-design
+git add docs/specs/users-management-design.md
+git commit -m "docs(users): alinear spec de diseño a D37 y al gobierno"
+git push -u origin docs/e2-08-users-management-design
+gh pr create --base main --title "[E2-08] Spec de diseño de gestión de usuarios" --body-file <ruta-al-cuerpo-del-pr>
+```
+
+3. `autorizo gobierno`: no se necesita (sin rutas de gobierno).
 
 ## Preguntas abiertas
 Cerradas por el usuario el 2026-11-07: fuente = sistema de Apple (SF Pro, Inter de respaldo); tema oscuro = sí, con la paleta de esta spec.
 
-- P3: dónde se guardan los campos opcionales del perfil y las preferencias de cuenta (Neon frente a metadata de Clerk); se decide en la spec de Template v2.
+- P3 (cerrada, verificada en el repositorio el 2026-12-10): los campos opcionales del perfil se guardan en PostgreSQL, tabla `user_profiles` (`db/migrations/0002_user_profiles.sql`) y campos personalizados en `user_profile_custom_fields` (`db/migrations/0004_user_profile_custom_fields.sql`), accedidos solo por `modules/account/services/profile.service.ts`; las preferencias de interfaz (tema y similares) se guardan en `localStorage` del navegador (`modules/account/utils/uiPreferences.ts`:27). No se usa metadata de Clerk.
+- Reviewer humano: ¿quién aprueba el PR de esta spec (distinto del autor, U3)? RESUELTA 2026-12-10: Ronald, de forma excepcional bajo EXC-005 (#13 de `mentec-governance`).
+- Cuenta dueña del archivo de Figma: NO VERIFICADO. ¿Debe estar en una cuenta de MENTEC?
+- Frames 05 y 14 de Figma: ¿quién los actualiza para reflejar D37 y cuándo? PENDIENTE.
