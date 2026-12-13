@@ -6,13 +6,13 @@ Este proyecto sigue el gobierno de MENTEC: <https://github.com/mentecdev-tech/me
 
 ## Estado del template
 
-**Etapa:** 0, alineamiento al gobierno. Ninguna spec de seguridad del roadmap está aprobada ni implementada. **Clasificación:** plantilla base N2 que debe aplicar los controles de N3 y dejar resuelto el camino de R3, porque sus derivados los heredan (`GOVERNANCE.md` §3). **Dictamen inicial:** [AUD-001](https://github.com/mentecdev-tech/mentec-governance/issues/11), nivel L2.
+**Etapa:** 2, specs de seguridad en orden. E2-01 (`template-v0-sha256-ready`) tiene la Fase 1 aprobada e implementada (PR #20, 2026-12-13; informe en `docs/security/sha256-readiness.md`); su Fase 2 y las demás specs del roadmap siguen sin aprobar. **Clasificación:** plantilla base N2 que debe aplicar los controles de N3 y dejar resuelto el camino de R3, porque sus derivados los heredan (`GOVERNANCE.md` §3). **Dictamen inicial:** [AUD-001](https://github.com/mentecdev-tech/mentec-governance/issues/11), nivel L2.
 
 | Área | AS-IS (estado verificado) | TO-BE (objetivo, en el roadmap) |
 | --- | --- | --- |
 | Repositorio | Privado, formato de objetos `sha256`. `main` sin ruleset ni protección de rama | Ruleset en `main` con PR, 1 aprobación humana, checks obligatorios y sin bypass (E2-02) |
 | CI | GitHub Actions solo en `pull_request` a `main`: `checks` (lint, Vitest, build) y `audit` (`npm audit --omit=dev --audit-level=high`) | Disparo también en `main` y Actions fijadas por SHA (E2-02) |
-| Secretos | Sin secretos en el repositorio. Gitleaks probado con SHA-256 en la estación del Tech Lead, pero no integrado | Gitleaks en pre-commit (S13) y opcional en CI (E2-05) |
+| Secretos | Sin secretos en el repositorio. Gitleaks 8.30.1 probado con SHA-256 (E2-01 F1, I-16: detecta un secreto sintético y cita el commit de 64 caracteres), pero no integrado | Gitleaks en pre-commit (S13) y opcional en CI (E2-05) |
 | Dependencias | Dependabot abre PR de versión; alertas y actualizaciones de seguridad desactivadas | Dependabot con alertas de seguridad (S14) y política de advisories críticas (E2-02, E2-05) |
 | Autenticación | Clerk. Política decidida: alta solo por invitación con Clerk en modo Restricted; se configura en el panel de Clerk de cada derivado | Modo Restricted verificado por una persona y denegación por defecto en `/api/*` (E2-03) |
 | Cabeceras | CSP en modo Report-Only (`proxy.ts`). HSTS solo en producción (`next.config.ts`) | CSP efectiva con política propia y HSTS verificado sobre HTTPS real (E2-06) |
@@ -20,7 +20,7 @@ Este proyecto sigue el gobierno de MENTEC: <https://github.com/mentecdev-tech/me
 | Base de datos | Neon como base de demo (`@neondatabase/serverless`). Sin RLS ni separación de roles de base de datos | Mínimo privilegio y RLS sobre PostgreSQL genérico; R3/R4 con PostgreSQL propio en Proxmox (E2-07). Compatibilidad del driver con PostgreSQL estándar: NO VERIFICADO |
 | Despliegue | Sin despliegue del template | Derivados N1–N2: Vercel. N3/N4: Docker + Dokploy sobre Proxmox (`standards/06`) |
 | Logs y auditoría | Algunos registros de error incluyen el mensaje original | Logs sin datos sensibles y registro de auditoría (E2-05) |
-| Agentes | `AGENTS.md` solo con el bloque de Next.js | Reglas de agentes e identidad de Engram en `AGENTS.md` (E0-04) |
+| Agentes | `AGENTS.md` con reglas de agentes e identidad de Engram `template-v0` (E0-04, PR #17) | Mantener alineado con el gobierno MENTEC |
 
 Los controles de la columna TO-BE **no están implementados** hasta que su spec se apruebe, se implemente y se verifique con evidencia (comando, fecha y salida).
 
