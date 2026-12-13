@@ -110,7 +110,7 @@ Orden aprobado (Engram #101): una spec = una rama = un PR; la siguiente rama nac
 
 | Orden | ID | Spec | Fases | Depende de | Decisiones |
 |---|---|---|---|---|---|
-| 1 | E2-01 | `template-v0-sha256-ready` (25 AC) | F1 pruebas locales · F2 rendimiento 1.000/10.000/100.000 commits, integraciones externas y Git 3.0 cuando haya versión | — | D9, D10 |
+| 1 | E2-01 | `template-v0-sha256-ready` (25 AC) | F1 pruebas locales: HECHO 2026-12-13 (PR #20, aprobado por `oztacen`, CI en verde; 15 AC de F1 cumplidos; todo PASS salvo I-03b FAIL, ver H-21; informe `docs/security/sha256-readiness.md`) · F2 rendimiento 1.000/10.000/100.000 commits, integraciones externas y Git 3.0 cuando haya versión: PENDIENTE de aprobación aparte | — | D9, D10 |
 | 2 | E2-02 | `template-v0-repo-governance` (18 AC) | F1 matriz de seguridad, `SECURITY.md`, `CODEOWNERS`, `dependabot.yml`, fijación de Actions, propuesta de ruleset, PRs #1/#2 | E0-01 | D3, D5, D6. Dependencia: rulesets no disponibles con repo privado en plan gratuito (403) |
 | 3 | E2-03 | `template-v0-authz-api-webhooks` (19 AC) | F1 inventario de rutas y acciones con tests negativos · F2 endurecimiento | E2-02 | D2 (Clerk Restricted, Q5) |
 | 4 | E2-04 | `template-v0-rate-limiting` (13 AC) | F1 decisión · F2 implementación | E2-03 (inventario) | D4 |
@@ -145,6 +145,8 @@ Fuentes: inventario de `template-v2-pro/docs/specs` (2026-12-10) y memoria Engra
 | H-07 | Activar CSP efectiva y verificar HSTS sobre HTTPS | PENDIENTE | Ya cubierto por E2-06 |
 | H-08 | PRs de Dependabot uno a uno | PENDIENTE | Ya cubierto por E1-02 y E1-03 |
 | H-09 | Spec `users-recover-prior-invitation` | No está en el workspace | Ya cubierto por E3-02 |
+| H-21 | Validador `REV` de `.claude/hooks/spec-approval.mjs:541`: la alternativa hexadecimal es `[0-9a-fA-F]{7,40}` (largo de SHA-1); los ids de 64 se admiten solo por la alternativa genérica de nombres de referencia y ningún test lo fija (E2-01 F1, I-03b) | FAIL CONFIRMADO; severidad propuesta baja, no bloquea release (la confirma el Tech Lead) | Spec aparte con `autorizo gobierno`: ampliar a `{7,64}` y agregar tests con ids de 64 y abreviaturas; o excepción §8 si no se corrige antes de la release |
+| H-22 | Scripts `scripts/git-sha256/*.sh`: no comprueban la redacción del secreto en `gitleaks dir` (R3-004) y terminan con exit 0 aunque haya `DEVIATION` (R3-005). Sugerencias de la revisión Gentle AI del PR #20, no bloqueantes | PENDIENTE | Aplicar en la Fase 2 de E2-01 o en una spec propia; cambiar los scripts exige volver a ejecutarlos y actualizar la evidencia |
 
 ### B. Operativos de instancias de v2-pro (DEV, DEV Beta, PROD, EUA), no del template
 
