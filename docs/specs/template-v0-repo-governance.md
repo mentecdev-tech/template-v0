@@ -30,7 +30,7 @@ Autorización: `apruebo docs/specs/template-v0-repo-governance.md` más firma `.
 
 ## Alcance y reglas
 
-- Incluye: matriz consolidada de seguridad con evidencia y columna de control del gobierno (S#); `SECURITY.md`; `.github/CODEOWNERS` (sujeto a la pregunta abierta Q1); ajustes a `.github/dependabot.yml`; evaluación de fijación de GitHub Actions por SHA de commit (documento, sin editar el workflow); propuesta de configuración remota del repositorio para que la ejecute una persona; evidencia de regresión del PR #1, decisión sobre el PR #2 y registro del PR #3 de prueba.
+- Incluye: matriz consolidada de seguridad con evidencia y columna de control del gobierno (S#); `SECURITY.md`; `.github/CODEOWNERS` (sujeto a la pregunta abierta Q1); ajustes a `.github/dependabot.yml`; fijación efectiva de las GitHub Actions de `.github/workflows/ci.yml` por SHA de commit completo con comentario de versión, más su documento de evaluación (alcance ampliado por decisión del usuario del 2026-12-13); propuesta de configuración remota del repositorio para que la ejecute una persona; evidencia de regresión del PR #1, decisión sobre el PR #2 y registro del PR #3 de prueba.
 - No incluye:
   - Auditoría y pruebas SHA-256 / Git 3.0 (referencias de 40 y 64 caracteres, hooks, firmas, rendimiento, derivados): spec `template-v0-sha256-ready`.
   - Que un agente ejecute git, `gh`, push, PR o acciones remotas sobre GitHub (`gh api` de escritura, rulesets, ajustes del repo, Dependabot security updates, visibilidad, cierre o merge de PRs): los ejecuta una persona con los comandos de `## Comandos exactos del usuario`. Esta spec no las autoriza por sí misma.
@@ -38,7 +38,7 @@ Autorización: `apruebo docs/specs/template-v0-repo-governance.md` más firma `.
   - Implementar gitleaks (S13): aquí se registra su fila; la adopción va en `template-v0-audit-logs-secrets-deps`.
   - Corregir `README.md`:185, que afirma un ruleset `main-protection` que en template-v0 no existe: corrección en E0-05 del roadmap, no en esta spec.
   - Duplicar `security-sec-1`, `template-v2-dependency-security`, `template-v2-dependency-security-transitive` ni `users-logs-hardening`: se referencian.
-  - Editar `ci.yml` ni ningún archivo de `.github/workflows/` (ruta sensible): una eventual fijación de Actions por SHA va en una spec posterior.
+  - Editar otros archivos de `.github/workflows/`, o cambiar en `ci.yml` algo distinto de las referencias `uses:` (disparadores, permisos, jobs, pasos o comandos).
   - Editar archivos de gobierno (`.claude/`, `CLAUDE.md`, `AGENTS.md`, `.mcp.json`, `docs/SETUP.md`), `docs/specs/approvals.jsonl` ni firmas `.sig`/`.gov.sig`.
   - Crear registros propios de riesgos aceptados, incidentes o revisiones de acceso: se usan los issues `excepcion`, `incidente` y `auditoria` de `mentec-governance`.
   - Credenciales, bases provisionadas, usuarios reales, bypass de autenticación, despliegues, migraciones o borrados sobre datos reales.
@@ -51,7 +51,8 @@ Autorización: `apruebo docs/specs/template-v0-repo-governance.md` más firma `.
 - RN-06: no se activa «requerir revisión de code owners» en el ruleset hasta validar que `CODEOWNERS` resuelve a usuarios o equipos reales con permiso de escritura, para no bloquear los merges.
 - RN-07: los PR de dependencias solo se integran con CI verde, regresión local ejecutada por una persona y aprobación de un reviewer humano. Una major de TypeScript incompatible con el peer de `typescript-eslint` no se integra (PR #2: `>=4.8.4 <6.1.0`, TS 7.0.2 falla `npm run lint`).
 - RN-08: el control G2 (CSP solo Report-Only) y G1 (HSTS nunca visto en HTTPS real) bloquean la release salvo corrección en spec aparte o excepción §8 aprobada por el Tech Lead con vencimiento.
-- RN-09: la compatibilidad de la fijación de Actions por SHA con un repositorio SHA-256 es una hipótesis, no un hecho: el SHA con el que se fija una acción es el del repositorio de la acción (puede ser SHA-1) y es independiente del formato del repositorio consumidor; se documenta con su modo de verificación y no se afirma sin evidencia.
+- RN-09: la compatibilidad de la fijación de Actions por SHA con un repositorio SHA-256 es una hipótesis, no un hecho: el SHA con el que se fija una acción es el del repositorio de la acción (puede ser SHA-1) y es independiente del formato del repositorio consumidor; se documenta con su modo de verificación y no se afirma sin evidencia. La verifica el CI del PR de la fase (jobs `checks` y `audit` en verde con las Actions fijadas, sobre el repositorio SHA-256); que Dependabot actualice las referencias fijadas por SHA queda NO VERIFICADO hasta su primer PR de `github-actions` tras el merge.
+- RN-13: cada referencia `uses:` de `ci.yml` se fija con el SHA de commit completo (40 caracteres hexadecimales del repositorio de la acción) seguido del comentario `# vX.Y.Z` de la versión que resuelve (o `# v7` si la salida GET no permite determinarla). Los SHA los obtiene una persona con una consulta GET (`## Comandos exactos del usuario`, paso 6) y el developer los copia de esa salida; nunca se inventan ni se toman de memoria. Se fija la misma versión mayor que hoy (v7); no se actualizan versiones en esta fase.
 - RN-10: el ruleset de `main` exige al menos 1 aprobación humana y no tiene bypass para integrar PRs. El bypass solo se usa para corregir el propio ruleset, lo ejecuta el Tech Lead y se registra como incidente S11 (issue `incidente` en `mentec-governance`). La aprobación del autor o de un agente no cuenta (`GOVERNANCE.md` §2, U3, B3).
 - RN-11: cada fila de la matriz lleva el control del gobierno al que corresponde (S1–S14, U1–U9, B1–B8 o PG1–PG7) o «—» con la nota «sin control en el gobierno» y, si aplica, su estado en el gobierno (por ejemplo «cabeceras de seguridad: PROPUESTO»). Ningún ID `V0-*` aparece sin esa columna.
 - RN-12: la revisión de accesos (colaboradores, permisos, tokens y `CODEOWNERS`) es el control S10: se registra en el dictamen de auditoría mensual (issue `auditoria` en `mentec-governance`), no en un registro propio de este repo.
@@ -68,7 +69,8 @@ Autorización: `apruebo docs/specs/template-v0-repo-governance.md` más firma `.
 | Agente `spec` | Escribir esta spec | Sí | Solo `Estado: borrador` |
 | Developer | Crear los archivos de las tareas de la fase | Sí | Spec aprobada y firmada; solo sus archivos |
 | Developer | `git`, `gh` (incluidos GET), push, PR, cierre o merge de PR, cambios de ajustes remotos | No | Los ejecuta una persona (RN-04, RN-05) |
-| Developer | Editar `ci.yml`, `.claude/`, `docs/SETUP.md`, `approvals.jsonl`, firmas, `README.md` | No | Fuera de alcance |
+| Developer | Editar las referencias `uses:` de `ci.yml` | Sí | Spec aprobada y firmada; solo con los SHA de la salida GET entregada por una persona (RN-13) |
+| Developer | Editar en `ci.yml` algo distinto de `uses:`, otros workflows, `.claude/`, `docs/SETUP.md`, `approvals.jsonl`, firmas, `README.md` | No | Fuera de alcance |
 | Developer | Escribir en `docs/specs/` | No | Hook del developer |
 | Reviewer (agente) | Editar archivos | No | Verifica diff real, evidencia y AC; su veredicto no sustituye al reviewer humano |
 | Orquestador | Marcar casillas del plan y AC | Sí | Solo marcar, con evidencia del reviewer |
@@ -78,7 +80,7 @@ Autorización: `apruebo docs/specs/template-v0-repo-governance.md` más firma `.
 
 Sin código de aplicación, sin UI, sin dependencias nuevas. Todo es documentación y configuración de repositorio.
 
-Reutilización: `.github/dependabot.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/workflows/ci.yml` (solo lectura), specs `security-sec-1`, `template-v2-dependency-security`, `template-v2-dependency-security-transitive`, `users-logs-hardening`, `sync-clerk-neon`, evidencias en `docs/evidence/` (por ejemplo `security-sec-1-uat.md`, `template-v2-dependency-security.md`), `docs/RELEASE-v0.1.0-PROPUESTA.md`, `next.config.ts` (cabeceras), `proxy.ts` (CSP y protección de rutas; solo lectura).
+Reutilización: `.github/dependabot.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/workflows/ci.yml` (solo sus referencias `uses:`), specs `security-sec-1`, `template-v2-dependency-security`, `template-v2-dependency-security-transitive`, `users-logs-hardening`, `sync-clerk-neon`, evidencias en `docs/evidence/` (por ejemplo `security-sec-1-uat.md`, `template-v2-dependency-security.md`), `docs/RELEASE-v0.1.0-PROPUESTA.md`, `next.config.ts` (cabeceras), `proxy.ts` (CSP y protección de rutas; solo lectura).
 
 | Archivo | Origen |
 |---|---|
@@ -86,7 +88,8 @@ Reutilización: `.github/dependabot.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, `.
 | `SECURITY.md` | nuevo (no existe) |
 | `.github/CODEOWNERS` | nuevo (no existe); depende de Q1 |
 | `.github/dependabot.yml` | existente (ajustes) |
-| `docs/security/actions-pinning-evaluation.md` | nuevo |
+| `docs/security/actions-pinning-evaluation.md` | nuevo (evaluación, SHA resueltos y evidencia del CI) |
+| `.github/workflows/ci.yml` | existente (solo las 4 referencias `uses:`) |
 | `docs/security/repo-governance-proposal.md` | nuevo (propuesta para que la ejecute una persona) |
 | `docs/evidence/template-v0-dependency-prs.md` | nuevo (evidencia de PR #1, #2 y #3) |
 
@@ -165,12 +168,13 @@ Configuración propuesta del repositorio (documento `docs/security/repo-governan
 | Pasar a privado desactiva la protección de ramas o el escaneo de secretos | GET posterior a D1 (tabla de configuración) | S3b se sustituye por B4 verificado en auditoría; gitleaks (S13) pasa a ser el control de secretos | Evaluar plan de pago (decisión del Tech Lead, `standards/03`) |
 | Ignorar la major de TypeScript en Dependabot oculta una actualización necesaria | Revisión semestral y matriz | La ignorancia se limita a major y se documenta con la condición de reapertura (soporte de `typescript-eslint`) | Revertir el bloque `ignore` de `dependabot.yml` |
 | Actualización de PR #1 rompe la app (next, Clerk, axios) | Regresión local ejecutada por una persona: `npm run lint`, `npx vitest run`, `npm run build` | No se integra; se registra en la evidencia | Una persona cierra el PR o se divide en grupos |
-| Fijar una Action por SHA de commit del repo de la acción incumple la política o rompe CI | Evaluación T3 y prueba en PR de prueba descartable ejecutada por una persona | No se aplica; queda como decisión del Tech Lead | No se modifica `ci.yml` en esta spec |
+| La fijación por SHA rompe CI (SHA erróneo, inexistente o de otra versión) | CI del PR de la fase en rojo; AC-19 coteja cada SHA con la salida GET | No se integra el PR; se corrige el SHA con una nueva salida GET | Revertir las líneas `uses:` a `@v7` (un commit) |
+| Dependabot deja de actualizar las Actions fijadas por SHA | Ausencia de PR de `github-actions` en la revisión semestral | Se registra como hallazgo en la matriz | Actualizar a mano con nueva salida GET, o volver a tags por decisión del Tech Lead |
 | Evidencia expone secretos o datos personales | Revisión del reviewer | Se retira y se enmascara antes de cerrar | Reescribir la evidencia; si fue publicada, incidente S11 y rotación del secreto (Tech Lead) |
 
 ## Criterios de aceptación
 
-Todos pertenecen a la Fase 1. La numeración se conserva; el AC añadido lleva número nuevo al final (AC-18).
+Todos pertenecen a la Fase 1. La numeración se conserva; los AC añadidos llevan número nuevo al final (AC-18; AC-19 por la ampliación de T3 del 2026-12-13).
 
 - [ ] AC-01 (RN-01, RN-02, RN-11) Dado `docs/security/template-v0-security-matrix.md`, cuando se lee, entonces contiene las diez columnas definidas (incluida S#) y cada fila usa solo uno de los cinco estados (implementado, verificado, parcial, pendiente, riesgo aceptado).
 - [ ] AC-02 (RN-01, negativo) Dado la matriz, cuando se buscan G3, G4, G6, G7, G8, G9, T1 y T3 en adelante, entonces aparecen solo en la tabla «sin descripción verificable», sin descripción, severidad ni estado, y G4/G6 solo como nombre de backlog; G1, G2, G5, T2, SEC-1 y SYNC-1 conservan su ID.
@@ -181,15 +185,16 @@ Todos pertenecen a la Fase 1. La numeración se conserva; el AC añadido lleva n
 - [ ] AC-07 (RN-04) Dado `SECURITY.md`, entonces describe cómo reportar una vulnerabilidad (canal indicado en Q2), versiones soportadas, plazos de respuesta confirmados por el Tech Lead, y no contiene credenciales, correos personales no autorizados ni promesas no confirmadas.
 - [ ] AC-08 (RN-06, negativo) Dado `.github/CODEOWNERS`, si Q1 está respondida, entonces cada handle corresponde a un usuario o equipo indicado en la respuesta de Q1 y cubre al menos `.claude/`, `.github/`, `docs/SETUP.md`, `CLAUDE.md`, `AGENTS.md`, `proxy.ts` y `migrations`/`db` según la estructura real; si Q1 no está respondida, `CODEOWNERS` no se crea y la tarea figura NO EJECUTADO con ese motivo; nunca se inventan handles.
 - [ ] AC-09 (RN-07) Dado `.github/dependabot.yml`, entonces conserva los ecosistemas npm y github-actions y añade la exclusión de la major de TypeScript con comentario que cita la causa (peer de `typescript-eslint` vía `eslint-config-next`); el YAML es válido y no cambia otros ajustes sin justificarlos.
-- [ ] AC-10 (RN-09) Dado `docs/security/actions-pinning-evaluation.md`, entonces compara fijación por tag frente a SHA de commit, enumera las acciones de `ci.yml`, registra la hipótesis de compatibilidad SHA-256 como hipótesis con el modo de verificarla (resolver el SHA de cada acción con una consulta GET y probar en un PR descartable, ambas ejecutadas por una persona con aprobación del Tech Lead), recomienda y deja la decisión al Tech Lead; `ci.yml` no cambia.
+- [ ] AC-10 (RN-09, RN-13) Dado `docs/security/actions-pinning-evaluation.md`, entonces compara fijación por tag frente a SHA de commit, enumera las acciones de `ci.yml`, registra la salida GET con la que una persona resolvió cada SHA (comando, fecha, salida y quién la ejecutó), registra la compatibilidad SHA-256 como hipótesis hasta que el CI del PR de la fase la confirme (run, fecha y resultado de `checks` y `audit`), y deja como NO VERIFICADO el comportamiento de Dependabot sobre referencias fijadas por SHA.
 - [ ] AC-11 (RN-04, RN-05, RN-10, RN-12) Dado `docs/security/repo-governance-proposal.md`, entonces cubre cada control de la tabla de configuración propuesta (incluidos al menos 1 aprobación humana, sin bypass para merge, visibilidad privada con la advertencia de D1 y la revisión de accesos S10 en el dictamen) con el cambio exacto, su reversión y su verificación de solo lectura, y cada acción figura «NO EJECUTADA por un agente».
 - [ ] AC-12 (RN-04, negativo) Dado el diff y la evidencia de la fase, entonces no hay ninguna ejecución de `git`, `gh api` (lectura o escritura), cierre o merge de PR ni cambio de ajustes remotos atribuida a un agente; cada salida de GitHub registra quién la ejecutó (verificación del reviewer sobre el diff y las evidencias).
 - [ ] AC-13 (RN-07) Dado `docs/evidence/template-v0-dependency-prs.md`, entonces registra para el PR #1 el resultado local de `npm run lint`, `npx vitest run` y `npm run build`, ejecutados por una persona sobre la rama del PR, con comando, fecha y salida, y la revisión de notas de seguridad de next, `@clerk/nextjs` y axios con su fuente; para el PR #2 el fallo de `npm run lint` («typescript-eslint does not support TS 7.0»), la decisión propuesta (no integrar, ignorar la major) y que la acción sobre el PR la ejecuta una persona; y para el PR #3 que es un PR de prueba (CI verde sobre SHA-256, run 48479787149) cerrado sin merge, sin acción pendiente.
 - [ ] AC-14 (RN-04, negativo) Dado el PR #1, cuando la regresión local falla en cualquier comando, entonces la evidencia lo marca como no integrable con el comando y el error, y no se propone integrarlo.
-- [ ] AC-15 (alcance, negativo) Dado el diff de la fase, entonces solo toca los siete archivos listados; no hay cambios en `.github/workflows/`, `.claude/`, `CLAUDE.md`, `AGENTS.md`, `docs/SETUP.md`, `README.md`, `docs/specs/approvals.jsonl`, firmas, código de `app/`, `modules/`, `lib/` ni migraciones.
+- [ ] AC-15 (alcance, negativo) Dado el diff de la fase, entonces solo toca los ocho archivos listados; en `.github/workflows/` solo cambian las líneas `uses:` de `ci.yml`; no hay cambios en otros workflows, `.claude/`, `CLAUDE.md`, `AGENTS.md`, `docs/SETUP.md`, `README.md`, `docs/specs/approvals.jsonl`, firmas, código de `app/`, `modules/`, `lib/` ni migraciones.
 - [ ] AC-16 (RN-02, privacidad) Dado todos los documentos de la fase, entonces no incluyen secretos, tokens, cookies ni URLs con credenciales; los identificadores de run, PR y commit sí se permiten.
 - [ ] AC-17 (alcance, negativo) Dado el diff de la fase, entonces no contiene scripts ni documentos de auditoría SHA-256 / Git 3.0 (`scripts/git-sha256/`, pruebas de referencias de 40/64 caracteres, rendimiento): pertenecen a `template-v0-sha256-ready`.
 - [ ] AC-18 (RN-11, negativo) Dado la matriz, entonces cada fila tiene un valor en la columna S# (control del gobierno o «—» con «sin control en el gobierno»), existe la fila V0-GITLEAKS con S13 en estado pendiente, marcada «obligatoria desde N2» y con acción en `template-v0-audit-logs-secrets-deps`, y V0-WH no afirma que falte la prueba de replay por timestamp.
+- [ ] AC-19 (RN-13, negativo) Dado el diff de `.github/workflows/ci.yml`, entonces solo cambian las cuatro líneas `uses:`; cada una referencia `actions/checkout` o `actions/setup-node` con un SHA de 40 caracteres hexadecimales idéntico al de la salida GET registrada en AC-10, seguido del comentario de versión de RN-13; ninguna conserva `@v7` ni otra etiqueta; disparadores, `permissions`, `concurrency`, `persist-credentials`, pasos y comandos quedan iguales; y el CI del PR de la fase está en verde en `checks` y `audit`.
 
 ## Condiciones de aceptación de la release Template V0
 
@@ -223,6 +228,7 @@ La release se propone solo si se cumplen todas; cada una se verifica contra la m
 | RN-07 | `dependabot.yml`; evidencia de PRs | AC-09, AC-13, AC-14 | Validación del YAML; regresión del PR #1 ejecutada por una persona |
 | RN-08 | Condiciones de release | AC-04 | Revisión del reviewer |
 | RN-09 | Evaluación de fijación de Actions | AC-10 | Revisión del reviewer sobre `docs/security/actions-pinning-evaluation.md` |
+| RN-13 | Referencias `uses:` de `ci.yml` | AC-19 | Diff de `ci.yml` cotejado con la salida GET; CI del PR de la fase en verde |
 | RN-10 | Ruleset | AC-11 | Revisión del reviewer; GET de rulesets tras la ejecución |
 | RN-11 | Columna S# y fila S13 | AC-01, AC-18 | Revisión del reviewer |
 | RN-12 | Revisión de accesos (S10) | AC-11 | Revisión del reviewer |
@@ -234,15 +240,20 @@ La release se propone solo si se cumplen todas; cada una se verifica contra la m
 |---|---|---|---|---|---|
 | Matriz y documentos | No (sin código) | No | Lectura del reviewer contra el código citado | Obligatoria: sin secretos en documentos (AC-16); controles críticos con AC negativo (AC-02, AC-03, AC-12, AC-15, AC-18) | Revertir commit |
 | `dependabot.yml`, `SECURITY.md`, `CODEOWNERS` | No | Validación de sintaxis del YAML; `CODEOWNERS` validado por GitHub tras el merge (consulta de una persona) | Consulta de solo lectura de una persona | RN-06 | Revertir commit |
+| Fijación de Actions en `ci.yml` | No | CI del PR de la fase (`checks` y `audit`) con las Actions fijadas | Cotejo de cada SHA con la salida GET (AC-19) | AC-19 negativo: nada fuera de `uses:` cambia | Revertir las líneas `uses:` a `@v7` |
 | Regresión del PR #1 | Sí, `npx vitest run` (persona, sobre la rama del PR) | `npm run build` (persona) | Smoke local de `/dashboard` solo con cuentas y datos de prueba aislados, si el Tech Lead lo habilita | Notas de seguridad de next, `@clerk/nextjs`, axios | Cerrar o no integrar el PR |
 
 ## Gobierno afectado
 
-Esta sección no la lee el hook (su título no es `## Cambios de gobierno` ni `## Archivos sensibles`). La spec no modifica archivos de gobierno ni rutas sensibles, por lo que esas secciones se omiten y no se requiere `autorizo gobierno`.
+Esta sección no la lee el hook. La spec no modifica archivos de gobierno, por lo que `## Cambios de gobierno` se omite y no se requiere `autorizo gobierno`. Sí toca una ruta sensible, listada en `## Archivos sensibles`, que autoriza `apruebo` más la firma `.sig`.
 
 | Archivo | Uso | Edición |
 |---|---|---|
-| `.github/workflows/ci.yml` | Lectura para enumerar acciones (T3) | No: la fijación por SHA va en spec aparte |
+| `.github/workflows/ci.yml` | Fijación de Actions por SHA (T3) | Sí: solo las cuatro líneas `uses:` (RN-13, AC-19) |
+
+## Archivos sensibles
+
+- `.github/workflows/ci.yml`
 
 ## Rama y PR
 
@@ -250,7 +261,7 @@ La Fase 1 es una tarea del roadmap (`docs/ROADMAP-template-v0.md`, E2-02): una f
 
 - Rama: `security/e2-02-f1-repo-governance`, desde `main` actualizada.
 - Título: `[E2-02-F1] Matriz de seguridad, SECURITY.md, Dependabot y propuesta de gobierno del repositorio`.
-- Cuerpo en 3 secciones: **qué cambia** (los siete archivos) · **cómo se probó** (regresión del PR #1 y consultas GET: comando, fecha, salida y quién ejecutó; lo no ejecutado como NO EJECUTADO con motivo) · **riesgos o pendientes** (acciones remotas por ejecutar, preguntas abiertas, excepciones §8 solicitadas, advertencia de D1).
+- Cuerpo en 3 secciones: **qué cambia** (los ocho archivos) · **cómo se probó** (regresión del PR #1 y consultas GET: comando, fecha, salida y quién ejecutó; lo no ejecutado como NO EJECUTADO con motivo) · **riesgos o pendientes** (acciones remotas por ejecutar, preguntas abiertas, excepciones §8 solicitadas, advertencia de D1).
 - Merge solo con aprobación de un reviewer humano distinto del autor (U3, B3) y CI en verde. El veredicto del agente reviewer no sustituye esa aprobación.
 
 ## Plan de tareas
@@ -258,11 +269,11 @@ La Fase 1 es una tarea del roadmap (`docs/ROADMAP-template-v0.md`, E2-02): una f
 ### Fase 1
 - [ ] T1 — Matriz consolidada de seguridad Template V0: columnas con S#, estados, evidencia con ruta:línea, fila S13 (gitleaks), tabla de IDs sin descripción verificable, referencias a specs existentes, spec responsable o excepción §8 para CSP, rate limiting, RLS y gitleaks · archivos: `docs/security/template-v0-security-matrix.md` · depende de: — · secuencial (base)
 - [ ] T2 — `SECURITY.md` y ajustes de `dependabot.yml` (exclusión de la major de TypeScript); `CODEOWNERS` solo si Q1 está respondida · archivos: `SECURITY.md`, `.github/CODEOWNERS`, `.github/dependabot.yml` · depende de: T1 · paralelo
-- [ ] T3 — Evaluación de fijación de GitHub Actions por SHA de commit con hipótesis de compatibilidad SHA-256 · archivos: `docs/security/actions-pinning-evaluation.md` · depende de: T1 · paralelo
+- [ ] T3 — Fijación de las GitHub Actions de `ci.yml` por SHA de commit con comentario de versión, a partir de la salida GET entregada por una persona, y documento de evaluación con esa salida, la hipótesis SHA-256 y su verificación por el CI del PR · archivos: `.github/workflows/ci.yml`, `docs/security/actions-pinning-evaluation.md` · depende de: T1 · paralelo
 - [ ] T4 — Propuesta de configuración del repositorio para que la ejecute una persona (ruleset con al menos 1 aprobación humana y sin bypass para merge, squash-only, delete branch on merge, Dependabot security updates, secret scanning/push protection, visibilidad privada con advertencia, revisión de accesos S10), con reversión y verificación de solo lectura · archivos: `docs/security/repo-governance-proposal.md` · depende de: T1 · paralelo
 - [ ] T5 — Registro de la regresión del PR #1 (ejecutada por una persona), decisión sobre el PR #2, registro del PR #3 y actualización final de las filas de la matriz con lo producido por T2 a T4 · archivos: `docs/evidence/template-v0-dependency-prs.md`, `docs/security/template-v0-security-matrix.md` · depende de: T2, T3, T4 · secuencial
 
-Fase 1: 5 subtareas, 7 archivos, una rama y un PR. T2, T3 y T4 son disjuntas y paralelas tras T1; T5 cierra en secuencia y es la única, junto con T1, que toca la matriz.
+Fase 1: 5 subtareas, 8 archivos, una rama y un PR. T2, T3 y T4 son disjuntas y paralelas tras T1; T5 cierra en secuencia y es la única, junto con T1, que toca la matriz.
 
 ## Comandos exactos del usuario
 
@@ -280,7 +291,7 @@ apruebo docs/specs/template-v0-repo-governance.md
 s=$(mktemp) && echo {} | node.exe .claude/hooks/spec-approval.mjs statement docs/specs/template-v0-repo-governance.md > "$s" && test -s "$s" && cat "$s" && ssh-keygen -Y sign -f ~/.ssh/spec_approval -n spec-approval "$s" && ssh-keygen -Y verify -f ~/.claude/spec-allowed-signers -I approver -n spec-approval -s "$s.sig" < "$s" && mv "$s.sig" docs/specs/template-v0-repo-governance.md.sig && echo "Firma verificada: docs/specs/template-v0-repo-governance.md.sig" || echo "ERROR: firma no creada; docs/specs/template-v0-repo-governance.md.sig sin cambios" >&2; rm -f "$s" "$s.sig"
 ```
 
-3. `autorizo gobierno docs/specs/template-v0-repo-governance.md` y su firma `.gov.sig`: no se necesitan (sin rutas de gobierno).
+3. `autorizo gobierno docs/specs/template-v0-repo-governance.md` y su firma `.gov.sig`: no se necesitan (sin rutas de gobierno). La ruta sensible `.github/workflows/ci.yml` queda autorizada por los pasos 1 y 2.
 
 4. Rama de la fase, tras verificar `0 0` (U7):
 
@@ -302,12 +313,21 @@ gh api repos/mentecdev-tech/template-v0/rulesets
 gh api repos/mentecdev-tech/template-v0/collaborators --jq '.[] | [.login, .role_name]'
 ```
 
+   Resolución de los SHA para T3 (repositorios públicos de las acciones; la salida completa se entrega al developer):
+
+```bash
+gh api repos/actions/checkout/commits/v7 --jq .sha; gh api repos/actions/checkout/git/matching-refs/tags/v7. --jq '.[].ref'
+gh api repos/actions/setup-node/commits/v7 --jq .sha; gh api repos/actions/setup-node/git/matching-refs/tags/v7. --jq '.[].ref'
+```
+
+   El primer comando de cada línea da el SHA al que apunta `v7`; el segundo lista las etiquetas `v7.x.y`, para elegir en el comentario la que apunta al mismo SHA (si no se puede determinar, el comentario es `# v7`).
+
 7. Acciones remotas sobre GitHub (ruleset, ajustes del repo, Dependabot security updates, cierre o merge de PR #1 y #2): las ejecuta una persona con aprobación del Tech Lead, desde la interfaz de GitHub o con los cambios exactos de `docs/security/repo-governance-proposal.md`. El cambio de visibilidad a privada (D1) lo ejecuta el usuario. Cada una se verifica después con las consultas del paso 6.
 
 8. Commit, push y PR de la fase, con los archivos listados uno por uno (nunca `git add -A` ni `git add .`):
 
 ```bash
-git add docs/security/template-v0-security-matrix.md SECURITY.md .github/dependabot.yml docs/security/actions-pinning-evaluation.md docs/security/repo-governance-proposal.md docs/evidence/template-v0-dependency-prs.md
+git add docs/security/template-v0-security-matrix.md SECURITY.md .github/dependabot.yml docs/security/actions-pinning-evaluation.md docs/security/repo-governance-proposal.md docs/evidence/template-v0-dependency-prs.md .github/workflows/ci.yml
 git commit -m "docs(security): add template-v0 security matrix and repo governance proposal"
 git push -u origin security/e2-02-f1-repo-governance
 gh pr create --base main --title "[E2-02-F1] Matriz de seguridad, SECURITY.md, Dependabot y propuesta de gobierno del repositorio" --body-file <archivo con qué cambia · cómo se probó · riesgos o pendientes>
@@ -321,10 +341,10 @@ gh pr create --base main --title "[E2-02-F1] Matriz de seguridad, SECURITY.md, D
 - Q2. Canal de reporte de vulnerabilidades para `SECURITY.md` (D6): reporte privado de vulnerabilidades de GitHub o un correo corporativo; y los plazos de respuesta, confirmados por el Tech Lead.
 - Q3. CSP efectiva (G2), rate limiting, RLS y gitleaks: ¿se implementan en sus specs antes de la release o se solicita una excepción §8 para alguno? Mientras no haya decisión figuran como bloqueantes.
 - Q4. Resuelta por D1: el repositorio pasa a privado (lo ejecuta el usuario). Queda por verificar, tras el cambio, qué funciones de GitHub se pierden (`GOVERNANCE.md` §10, NO VERIFICADO).
-- Q5. Política de fijación de Actions: ¿se acepta fijar por SHA de commit (posible SHA-1 del repo de la acción) manteniendo Dependabot para actualizarlas, o se mantienen tags de versión mayor? La evaluación de T3 aporta evidencia; la decisión es del Tech Lead.
+- Q5. Política de fijación de Actions: PROPUESTA DEL USUARIO 2026-12-13: fijar por SHA de commit (posible SHA-1 del repo de la acción) manteniendo Dependabot para actualizarlas; se implementa en T3. La confirma el Tech Lead; si la rechaza, T3 vuelve a ser solo evaluación y `ci.yml` sale de `## Archivos sensibles`.
 - Q6. Resuelta por la regla del gobierno: los residuales de desarrollo (minimatch, deepmerge) se aceptan solo con una excepción §8 (issue `excepcion` en `mentec-governance`, aprobada por el Tech Lead, con vencimiento). Queda pendiente quién la solicita.
 - Q7. Reviewer humano: ¿quién aprueba el PR de esta fase y los PR de dependencias (distinto del autor, U3)? RESUELTA 2026-12-10: `oztacen`, reviewer humano independiente (EXC-005 cerrada el 2026-12-10).
 
 ## Definition of Done
 
-AC de la fase con evidencia en el veredicto del agente reviewer y PR aprobado por un reviewer humano distinto del autor (U3, B3); quién: `oztacen` (reviewer humano independiente). Lo no ejecutado de la matriz de pruebas figura como NO EJECUTADO con su motivo; un PASS exige comando, fecha y salida (Equivalencia con estados de evidencia (`GOVERNANCE.md` §9, «Resultados de prueba»): PASS con comando, fecha y salida = CONFIRMADO; PASS sin alguno de esos datos = REPORTADO; FAIL = hallazgo CONFIRMADO; NO EJECUTADO = NO VERIFICADO.). Diff limitado a los siete archivos de la lista, sin ejecuciones de `git`, `gh` ni acciones remotas por agentes (AC-12, AC-15), y propuesta de configuración lista para que la ejecute una persona. Rama y PR según `## Rama y PR`. El PR puede declarar «UAT no aplicable» solo si cumple `docs/SETUP.md` («Obligatoriedad y UAT no aplicable»): no cambia comportamiento funcional visible de la aplicación; ante duda, el gate funcional es obligatorio.
+AC de la fase con evidencia en el veredicto del agente reviewer y PR aprobado por un reviewer humano distinto del autor (U3, B3); quién: `oztacen` (reviewer humano independiente). Lo no ejecutado de la matriz de pruebas figura como NO EJECUTADO con su motivo; un PASS exige comando, fecha y salida (Equivalencia con estados de evidencia (`GOVERNANCE.md` §9, «Resultados de prueba»): PASS con comando, fecha y salida = CONFIRMADO; PASS sin alguno de esos datos = REPORTADO; FAIL = hallazgo CONFIRMADO; NO EJECUTADO = NO VERIFICADO.). Diff limitado a los ocho archivos de la lista (en `ci.yml`, solo las líneas `uses:`; AC-19), sin ejecuciones de `git`, `gh` ni acciones remotas por agentes (AC-12, AC-15), y propuesta de configuración lista para que la ejecute una persona. Rama y PR según `## Rama y PR`. El PR puede declarar «UAT no aplicable» solo si cumple `docs/SETUP.md` («Obligatoriedad y UAT no aplicable»): no cambia comportamiento funcional visible de la aplicación; ante duda, el gate funcional es obligatorio.
