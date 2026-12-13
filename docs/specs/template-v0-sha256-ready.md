@@ -1,7 +1,7 @@
 # Template V0: SHA-256 / Git 3.0 ready (auditoría y pruebas reproducibles)
 
 - Módulo: template-v0
-- Estado: borrador
+- Estado: aprobado
 - ID: SPEC-template-v0-sha256-ready
 - Riesgo: alto (hooks, agentes, firmas, CI/CD e integraciones externas se auditan; ninguno se modifica)
 - Ruta: SDD-ADVANCED (disparadores: hooks y agentes, infraestructura/CI/CD, integraciones externas)
